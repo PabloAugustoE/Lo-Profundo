@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lo Profundo Crianza — Acompañar emociones en cada etapa</title>
+  <meta
+    name="description"
+    content="Lo Profundo Crianza: recursos, conversaciones y orientaciones sobre apego, regulación emocional infantil, límites y adolescencia."
+  />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    .crianza-hero {
+      padding-block: clamp(40px, 6vw, 72px) 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, transparent 100%);
+    }
+
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stage-btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-secondary);
+      font-family: var(--font-headline);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .stage-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .stage-btn.is-active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--bg-primary);
+    }
+
+    .crianza-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px 22px;
+      padding-block: 36px 48px;
+    }
+
+    @media (min-width: 640px) {
+      .crianza-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .crianza-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .crianza-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .crianza-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .crianza-card.is-highlighted {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+
+    .crianza-stage-tag {
+      font-size: 0.75rem;
+      font-family: var(--font-headline);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+    }
+
+    .crianza-note {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .crianza-banner {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(24px, 4vw, 36px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       HEADER PRINCIPAL
+       =========================== -->
+  <header id="main-header" class="aj-header" role="banner">
+    <div class="header-left">
+      <button
+        type="button"
+        id="search-box-toggle"
+        class="icon-btn"
+        aria-label="Abrir buscador"
+        aria-controls="search-box-layer"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
+        <img
+          src="assets/img/brand/logo-lo-profundo.svg"
+          alt="Lo Profundo"
+          width="32"
+          height="32"
+          onerror="this.style.display='none'"
+        />
+        <span>Lo Profundo</span>
+      </a>
+
+      <nav class="aj-nav" aria-label="Navegación principal">
+        <ul class="aj-nav-list">
+          <li class="aj-nav-item"><a href="episodios.html" class="aj-nav-link">Todos los episodios</a></li>
+          <li class="aj-nav-item"><a href="crianza.html" class="aj-nav-link" style="color: var(--accent-blue);">Crianza</a></li>
+          <li class="aj-nav-item"><a href="encuentros.html" class="aj-nav-link">Conversaciones en vivo</a></li>
+          <li class="aj-nav-item"><a href="guias.html" class="aj-nav-link">Guías prácticas</a></li>
+          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link">Sobre el proyecto</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <a href="apoyar.html" class="header-cta-donate">Apoyar</a>
+      <button
+        type="button"
+        id="menu-switch"
+        class="icon-btn"
+        aria-label="Abrir menú"
+        aria-controls="right-menu-wrapper"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===========================
+       BUSCADOR Y MENÚ OVERLAY
+       =========================== -->
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+    <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
+    <div class="search-box-inner">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside id="right-menu-wrapper" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
+    <button type="button" id="right-menu-close" class="overlay-close-btn" aria-label="Cerrar menú">✕</button>
+    <div class="right-menu-panel">
+      <div class="right-menu-links">
+        <a href="index.html">Inicio</a>
+        <a href="episodios.html">Todos los episodios</a>
+        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="encuentros.html">Conversaciones en vivo</a>
+        <a href="guias.html">Guías prácticas</a>
+        <a href="sobre-nosotros.html">Sobre el proyecto</a>
+        <a href="apoyar.html">Apoyar Lo Profundo</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       CONTENIDO PRINCIPAL
+       =========================== -->
+  <main id="main-content" role="main">
+    <section class="crianza-hero">
+      <div class="aj-container">
+        <span class="hero-tag">Infancia, familia y adolescencia</span>
+        <h1 class="hero-title" style="margin-bottom: 12px;">Lo Profundo Crianza</h1>
+        <p class="hero-claim" style="margin-bottom: 0;">
+          Acompañar la vida emocional de hijos e hijas no exige perfección adulta, sino presencia, límites claros y disponibilidad para reparar cuando nos equivocamos.
+        </p>
+      </div>
+    </section>
+
+    <section class="aj-container">
+      <div class="stage-bar" role="group" aria-label="Filtrar por etapa de crianza">
+        <button type="button" class="stage-btn is-active" data-stage="all">Todas las etapas</button>
+        <button type="button" class="stage-btn" data-stage="infancia">Infancia temprana</button>
+        <button type="button" class="stage-btn" data-stage="escolar">Edad escolar</button>
+        <button type="button" class="stage-btn" data-stage="adolescencia">Adolescencia</button>
+      </div>
+
+      <div id="crianza-grid" class="crianza-grid">
+        <!-- Cápsula c-01 -->
+        <article class="crianza-card" data-ep-id="c-01" data-stage="infancia">
+          <a href="episodio-detalle.html?id=c-01" class="episode-thumb">
+            <img src="assets/img/episodios/crianza-01.jpg" alt="Acompañar rabietas sin perder la calma" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">34:15</span>
+          </a>
+          <span class="crianza-stage-tag">Infancia temprana</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=c-01">Acompañar rabietas sin perder la calma</a>
+          </h2>
+          <p class="crianza-note">
+            Cuando el cerebro emocional está desbordado, los sermones no entran: primero contención segura, luego norma.
+          </p>
+        </article>
+
+        <!-- Cápsula c-02 -->
+        <article class="crianza-card" data-ep-id="c-02" data-stage="infancia">
+          <a href="episodio-detalle.html?id=c-02" class="episode-thumb">
+            <img src="assets/img/episodios/crianza-02.jpg" alt="Qué hacer cuando los niños tienen miedo a la oscuridad" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">29:50</span>
+          </a>
+          <span class="crianza-stage-tag">Infancia temprana</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=c-02">Qué hacer cuando los niños tienen miedo a la oscuridad</a>
+          </h2>
+          <p class="crianza-note">
+            Validar el temor sin ridiculizarlo construye seguridad interna y facilita rutinas de descanso más tranquilas.
+          </p>
+        </article>
+
+        <!-- Cápsula c-03 -->
+        <article class="crianza-card" data-ep-id="c-03" data-stage="adolescencia">
+          <a href="episodio-detalle.html?id=c-03" class="episode-thumb">
+            <img src="assets/img/episodios/crianza-03.jpg" alt="Cómo hablar con adolescentes sin que cierren la puerta" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">44:00</span>
+          </a>
+          <span class="crianza-stage-tag">Adolescencia</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=c-03">Cómo hablar con adolescentes sin que cierren la puerta</a>
+          </h2>
+          <p class="crianza-note">
+            Menos interrogatorios y más curiosidad genuina: cómo sostener el puente afectivo mientras buscan identidad.
+          </p>
+        </article>
+
+        <!-- Cápsula c-04 -->
+        <article class="crianza-card" data-ep-id="c-04" data-stage="escolar">
+          <a href="episodio-detalle.html?id=c-04" class="episode-thumb">
+            <img src="assets/img/episodios/crianza-04.jpg" alt="Fomentar autonomía y confianza desde la infancia" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">38:20</span>
+          </a>
+          <span class="crianza-stage-tag">Edad escolar</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=c-04">Fomentar autonomía y confianza desde la infancia</a>
+          </h2>
+          <p class="crianza-note">
+            Resolverlo todo por ellos resta eficacia percibida; dar margen acorde a su edad fortalece la autoestima real.
+          </p>
+        </article>
+
+        <!-- Cápsula c-05 -->
+        <article class="crianza-card" data-ep-id="c-05" data-stage="escolar">
+          <a href="episodio-detalle.html?id=c-05" class="episode-thumb">
+            <img src="assets/img/episodios/crianza-05.jpg" alt="Reparar el vínculo después de un mal día" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">31:45</span>
+          </a>
+          <span class="crianza-stage-tag">Edad escolar</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=c-05">Reparar el vínculo después de un mal día</a>
+          </h2>
+          <p class="crianza-note">
+            Pedir perdón con sencillez cuando alzamos la voz enseña responsabilidad afectiva mejor que cualquier lección teórica.
+          </p>
+        </article>
+
+        <!-- Cápsula c-06 -->
+        <article class="crianza-card" data-ep-id="c-06" data-stage="adolescencia">
+          <a href="episodio-detalle.html?id=c-06" class="episode-thumb">
+            <img src="assets/img/episodios/ep-104.jpg" alt="Pantallas, presión social y autoimagen juvenil" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">47:10</span>
+          </a>
+          <span class="crianza-stage-tag">Adolescencia</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=c-06">Pantallas, presión social y autoimagen juvenil</a>
+          </h2>
+          <p class="crianza-note">
+            Acuerdos claros sobre el uso del móvil y espacios seguros para hablar de comparación, cuerpo y pertenencia.
+          </p>
+        </article>
+      </div>
+
+      <div class="crianza-banner">
+        <div>
+          <p class="donation-eyebrow" style="margin-bottom: 4px;">Recursos paso a paso</p>
+          <h2 class="section-heading" style="font-size: 1.5rem;">Explora las guías prácticas de Lo Profundo</h2>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px;">
+            Rutas breves de regulación emocional, límites y descanso pensadas para aplicar en el día a día.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="guias.html" class="btn-primary">Ver guías prácticas</a>
+          <a href="apoyar.html" class="btn-secondary">Apoyar el proyecto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===========================
+       FOOTER
+       =========================== -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="aj-container">
+      <div class="footer-top">
+        <a href="index.html" class="aj-logo"><span>Lo Profundo</span></a>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
+          <a href="episodios.html">Episodios</a>
+          <a href="crianza.html">Crianza</a>
+          <a href="encuentros.html">En vivo</a>
+          <a href="guias.html">Guías</a>
+          <a href="apoyar.html">Apoyar</a>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <nav class="footer-legal" aria-label="Información legal">
+          <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
+          <a href="sobre-nosotros.html#privacidad">Privacidad</a>
+          <a href="sobre-nosotros.html#cookies">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const stageBtns = document.querySelectorAll('.stage-btn');
+      const cards = document.querySelectorAll('.crianza-card');
+      const params = new URLSearchParams(window.location.search);
+      const selectedEp = params.get('ep');
+
+      stageBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stage = btn.dataset.stage;
+          stageBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+
+          cards.forEach((card) => {
+            const match = stage === 'all' || card.dataset.stage === stage;
+            card.style.display = match ? '' : 'none';
+          });
+        });
+      });
+
+      if (selectedEp) {
+        const targetCard = document.querySelector(`.crianza-card[data-ep-id="${CSS.escape(selectedEp)}"]`);
+        if (targetCard) {
+          targetCard.classList.add('is-highlighted');
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guías para comprenderte — Lo Profundo</title>
+  <meta
+    name="description"
+    content="Guías prácticas de Lo Profundo: rutas estructuradas con especialistas sobre regulación emocional, límites, descanso y duelo."
+  />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    .guides-hero {
+      padding-block: clamp(40px, 6vw, 72px) 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .guides-catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-block: 36px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .guides-catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .guides-catalog-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .guide-card-btn {
+      text-align: left;
+      width: 100%;
+      height: 100%;
+    }
+
+    .guide-card.is-active-guide {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+
+    .guide-reader {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(24px, 4vw, 44px);
+      margin-bottom: 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 900px) {
+      .guide-reader {
+        grid-template-columns: 0.9fr 1.25fr;
+        gap: 44px;
+        align-items: start;
+      }
+    }
+
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .lesson-item {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .lesson-num {
+      font-family: var(--font-headline);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    .reflection-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--accent-blue);
+      background-color: rgba(15, 25, 39, 0.72);
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       HEADER PRINCIPAL
+       =========================== -->
+  <header id="main-header" class="aj-header" role="banner">
+    <div class="header-left">
+      <button
+        type="button"
+        id="search-box-toggle"
+        class="icon-btn"
+        aria-label="Abrir buscador"
+        aria-controls="search-box-layer"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
+        <img
+          src="assets/img/brand/logo-lo-profundo.svg"
+          alt="Lo Profundo"
+          width="32"
+          height="32"
+          onerror="this.style.display='none'"
+        />
+        <span>Lo Profundo</span>
+      </a>
+
+      <nav class="aj-nav" aria-label="Navegación principal">
+        <ul class="aj-nav-list">
+          <li class="aj-nav-item"><a href="episodios.html" class="aj-nav-link">Todos los episodios</a></li>
+          <li class="aj-nav-item"><a href="crianza.html" class="aj-nav-link">Crianza</a></li>
+          <li class="aj-nav-item"><a href="encuentros.html" class="aj-nav-link">Conversaciones en vivo</a></li>
+          <li class="aj-nav-item"><a href="guias.html" class="aj-nav-link" style="color: var(--accent-blue);">Guías prácticas</a></li>
+          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link">Sobre el proyecto</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <a href="apoyar.html" class="header-cta-donate">Apoyar</a>
+      <button
+        type="button"
+        id="menu-switch"
+        class="icon-btn"
+        aria-label="Abrir menú"
+        aria-controls="right-menu-wrapper"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===========================
+       BUSCADOR Y MENÚ OVERLAY
+       =========================== -->
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+    <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
+    <div class="search-box-inner">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside id="right-menu-wrapper" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
+    <button type="button" id="right-menu-close" class="overlay-close-btn" aria-label="Cerrar menú">✕</button>
+    <div class="right-menu-panel">
+      <div class="right-menu-links">
+        <a href="index.html">Inicio</a>
+        <a href="episodios.html">Todos los episodios</a>
+        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="encuentros.html">Conversaciones en vivo</a>
+        <a href="guias.html">Guías prácticas</a>
+        <a href="sobre-nosotros.html">Sobre el proyecto</a>
+        <a href="apoyar.html">Apoyar Lo Profundo</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       CONTENIDO PRINCIPAL
+       =========================== -->
+  <main id="main-content" role="main">
+    <section class="guides-hero">
+      <div class="aj-container">
+        <span class="hero-tag">Rutas psicoeducativas</span>
+        <h1 class="hero-title" style="margin-bottom: 10px;">Guías para comprenderte…</h1>
+        <p class="hero-claim" style="margin-bottom: 0;">
+          Selecciona una ruta para revisar su estructura de lecciones, el enfoque del especialista y una pregunta de trabajo personal.
+        </p>
+      </div>
+    </section>
+
+    <section class="aj-container">
+      <!-- Tarjetas de selección de guía -->
+      <div class="guides-catalog-grid" role="group" aria-label="Seleccionar guía práctica">
+        <button type="button" class="guide-card guide-card-btn is-active-guide" data-guide="regulacion">
+          <div class="guide-cover">
+            <img src="assets/img/guias/guia-regulacion.jpg" alt="Guía de regulación emocional" loading="lazy" />
+            <span class="guide-badge">8 lecciones</span>
+          </div>
+          <div class="guide-body">
+            <h2 class="guide-title">Regular la emoción sin reprimirla</h2>
+            <p class="guide-authors">Dra. Valeria Mendoza</p>
+            <p class="guide-desc">Reconocer señales físicas, pausar la impulsividad y responder con claridad.</p>
+          </div>
+        </button>
+
+        <button type="button" class="guide-card guide-card-btn" data-guide="limites">
+          <div class="guide-cover">
+            <img src="assets/img/guias/guia-limites.jpg" alt="Guía de límites y vínculos" loading="lazy" />
+            <span class="guide-badge">6 lecciones</span>
+          </div>
+          <div class="guide-body">
+            <h2 class="guide-title">Construir límites claros en pareja y familia</h2>
+            <p class="guide-authors">Mateo Villalobos</p>
+            <p class="guide-desc">Comunicar necesidades reales, sostener conversaciones difíciles y reducir el resentimiento.</p>
+          </div>
+        </button>
+
+        <button type="button" class="guide-card guide-card-btn" data-guide="descanso">
+          <div class="guide-cover">
+            <img src="assets/img/guias/guia-descanso.jpg" alt="Guía de descanso mental y atención" loading="lazy" />
+            <span class="guide-badge">7 lecciones</span>
+          </div>
+          <div class="guide-body">
+            <h2 class="guide-title">Recuperar el descanso y la atención</h2>
+            <p class="guide-authors">Lucía Paredes</p>
+            <p class="guide-desc">Frenar la saturación mental, reconectar con el ritmo propio y cuidar el sueño.</p>
+          </div>
+        </button>
+
+        <button type="button" class="guide-card guide-card-btn" data-guide="duelo">
+          <div class="guide-cover">
+            <img src="assets/img/guias/guia-duelo.jpg" alt="Guía para atravesar pérdidas" loading="lazy" />
+            <span class="guide-badge">9 lecciones</span>
+          </div>
+          <div class="guide-body">
+            <h2 class="guide-title">Atravesar duelos y transiciones vitales</h2>
+            <p class="guide-authors">Andrés Quiroga</p>
+            <p class="guide-desc">Acompañamiento sereno frente a pérdidas, rupturas o cambios de etapa vital.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Visor detallado de la guía seleccionada -->
+      <article id="guide-reader" class="guide-reader" aria-live="polite">
+        <div>
+          <span id="reader-badge" class="hero-tag">Guía práctica · 8 lecciones</span>
+          <h2 id="reader-title" class="section-heading" style="font-size: clamp(1.5rem, 2.8vw, 2.2rem); margin-bottom: 8px;">
+            Regular la emoción sin reprimirla
+          </h2>
+          <p id="reader-author" class="guide-authors" style="font-size: 0.95rem; margin-bottom: 14px;">
+            A cargo de Dra. Valeria Mendoza
+          </p>
+          <p id="reader-overview" style="color: var(--text-secondary); margin-bottom: 18px;">
+            Aprender a transitar emociones intensas sin caer en el bloqueo ni en el desborde conductual.
+          </p>
+
+          <div class="reflection-box">
+            <p class="donation-eyebrow" style="margin-bottom: 4px;">Ejercicio de reflexión</p>
+            <p id="reader-prompt" style="color: var(--text-primary); font-size: 0.95rem;">
+              ¿Qué emoción suele aparecer justo antes de que actúes por impulso o te desconectes? ¿En qué parte del cuerpo la notas primero?
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;">
+            <a href="episodios.html" class="btn-primary">Ver episodios relacionados</a>
+            <a href="apoyar.html" class="btn-secondary">Apoyar guías gratuitas</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="guide-title" style="margin-bottom: 4px;">Programa de la guía</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Recorre los módulos a tu propio ritmo y anota lo que resuene contigo.
+          </p>
+          <ol id="reader-lessons" class="lesson-list"></ol>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ===========================
+       FOOTER
+       =========================== -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="aj-container">
+      <div class="footer-top">
+        <a href="index.html" class="aj-logo"><span>Lo Profundo</span></a>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
+          <a href="episodios.html">Episodios</a>
+          <a href="crianza.html">Crianza</a>
+          <a href="encuentros.html">En vivo</a>
+          <a href="guias.html">Guías</a>
+          <a href="apoyar.html">Apoyar</a>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <nav class="footer-legal" aria-label="Información legal">
+          <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
+          <a href="sobre-nosotros.html#privacidad">Privacidad</a>
+          <a href="sobre-nosotros.html#cookies">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const guidesData = {
+        regulacion: {
+          badge: 'Guía práctica · 8 lecciones',
+          title: 'Regular la emoción sin reprimirla',
+          author: 'A cargo de Dra. Valeria Mendoza',
+          overview: 'Entrena la capacidad de notar, nombrar y sostener emociones intensas sin reprimirlas de golpe ni dejar que dicten decisiones precipitadas.',
+          prompt: '¿Qué emoción suele aparecer justo antes de que actúes por impulso o te desconectes? ¿En qué parte del cuerpo la notas primero?',
+          lessons: [
+            'Por qué reprimir no apaga la emoción, solo aplaza su señal',
+            'Mapa corporal: detectar activación antes del desborde',
+            'Etiquetado emocional preciso: poner palabras exactas a lo que sientes',
+            'La pausa de noventa segundos y regulación fisiológica',
+            'Pensamientos automáticos bajo presión y cómo contrastarlos',
+            'Aceptación activa vs. resignación pasiva',
+            'Responder según valores en lugar de reaccionar al miedo',
+            'Plan personal de sostén para días de alta exigencia'
+          ]
+        },
+        limites: {
+          badge: 'Guía práctica · 6 lecciones',
+          title: 'Construir límites claros en pareja y familia',
+          author: 'A cargo de Mateo Villalobos',
+          overview: 'Aprende a definir dónde terminan tus responsabilidades y dónde empiezan las de los demás, comunicando acuerdos con firmeza y calidez.',
+          prompt: '¿En qué vínculo o contexto dices "sí" por compromiso y luego acumulas cansancio o resentimiento?',
+          lessons: [
+            'Qué es un límite sano y qué no lo es (diferencia con castigo)',
+            'Culpa y lealtad familiar: por qué cuesta decir que no',
+            'Fórmula breve para expresar límites sin escalar el conflicto',
+            'Sostener el límite cuando el otro insiste o se molesta',
+            'Límites digitales, tiempo propio y descanso compartido',
+            'Reparar vínculos tras una conversación difícil'
+          ]
+        },
+        descanso: {
+          badge: 'Guía práctica · 7 lecciones',
+          title: 'Recuperar el descanso y la atención',
+          author: 'A cargo de Lucía Paredes',
+          overview: 'Distingue entre dormir, descansar físicamente y descargar la fatiga cognitiva acumulada por el hiperestímulo constante.',
+          prompt: 'Cuando tienes una hora libre, ¿tu descanso te restaura o te deja con la mente más dispersa?',
+          lessons: [
+            'Fatiga mental y agotamiento por decisión continua',
+            'Los siete tipos de descanso que necesita una vida moderna',
+            'Higiene de atención frente a notificaciones y multitarea',
+            'Transiciones suaves entre trabajo, estudio y vida personal',
+            'Cierre mental nocturno para dormir con mayor profundidad',
+            'Micro-pausas reales durante la jornada',
+            'Sostener un ritmo humano sin caer en la culpa'
+          ]
+        },
+        duelo: {
+          badge: 'Guía práctica · 9 lecciones',
+          title: 'Atravesar duelos y transiciones vitales',
+          author: 'A cargo de Andrés Quiroga',
+          overview: 'Acompaña procesos de pérdida afectiva, rupturas, migraciones o cambios de identidad respetando los tiempos propios de elaboración.',
+          prompt: '¿Qué pérdida o cambio reciente todavía no has tenido espacio para nombrar con honestidad?',
+          lessons: [
+            'El duelo no es lineal ni sigue un cronograma rígido',
+            'Duelos visibles y duelos silenciosos (etapas, roles, proyectos)',
+            'Ondas de tristeza, rabia, alivio y perplejidad',
+            'El peso de las frases hechas y cómo acompañar a alguien en duelo',
+            'Rituales significativos para honrar lo vivido',
+            'Reconstruir la rutina diaria sin forzar una sonrisa',
+            'Integrar la historia pasada en el presente',
+            'Cuándo buscar acompañamiento terapéutico especializado',
+            'Habitar el futuro con memoria y apertura'
+          ]
+        }
+      };
+
+      const cards = document.querySelectorAll('.guide-card-btn');
+      const badgeEl = document.getElementById('reader-badge');
+      const titleEl = document.getElementById('reader-title');
+      const authorEl = document.getElementById('reader-author');
+      const overviewEl = document.getElementById('reader-overview');
+      const promptEl = document.getElementById('reader-prompt');
+      const lessonsEl = document.getElementById('reader-lessons');
+      const readerEl = document.getElementById('guide-reader');
+
+      const selectGuide = (key, shouldScroll = false) => {
+        const data = guidesData[key] || guidesData.regulacion;
+
+        cards.forEach((btn) => {
+          btn.classList.toggle('is-active-guide', btn.dataset.guide === key);
+        });
+
+        if (badgeEl) badgeEl.textContent = data.badge;
+        if (titleEl) titleEl.textContent = data.title;
+        if (authorEl) authorEl.textContent = data.author;
+        if (overviewEl) overviewEl.textContent = data.overview;
+        if (promptEl) promptEl.textContent = data.prompt;
+
+        if (lessonsEl) {
+          lessonsEl.innerHTML = data.lessons
+            .map(
+              (lesson, idx) => `
+              <li class="lesson-item">
+                <span class="lesson-num">0${idx + 1}</span>
+                <span style="color: var(--text-secondary); font-size: 0.95rem;">${lesson}</span>
+              </li>`
+            )
+            .join('');
+        }
+
+        if (shouldScroll && readerEl) {
+          readerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      };
+
+      cards.forEach((btn) => {
+        btn.addEventListener('click', () => selectGuide(btn.dataset.guide, true));
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialGuide = params.get('guia');
+      if (initialGuide && guidesData[initialGuide]) {
+        selectGuide(initialGuide, true);
+      } else {
+        selectGuide('regulacion', false);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todos los episodios — Lo Profundo</title>
+  <meta
+    name="description"
+    content="Explora todos los episodios de Lo Profundo: conversaciones sobre salud mental, regulación emocional, vínculos, crianza y bienestar."
+  />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    .catalog-header {
+      padding-block: clamp(40px, 6vw, 72px) 28px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-secondary);
+      font-family: var(--font-headline);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--bg-primary);
+    }
+
+    .catalog-search {
+      min-width: min(280px, 100%);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px 22px;
+      padding-block: 36px 48px;
+    }
+
+    @media (min-width: 640px) {
+      .episodes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .episodes-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .catalog-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       HEADER PRINCIPAL
+       =========================== -->
+  <header id="main-header" class="aj-header" role="banner">
+    <div class="header-left">
+      <button
+        type="button"
+        id="search-box-toggle"
+        class="icon-btn"
+        aria-label="Abrir buscador"
+        aria-controls="search-box-layer"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
+        <img
+          src="assets/img/brand/logo-lo-profundo.svg"
+          alt="Lo Profundo"
+          width="32"
+          height="32"
+          onerror="this.style.display='none'"
+        />
+        <span>Lo Profundo</span>
+      </a>
+
+      <nav class="aj-nav" aria-label="Navegación principal">
+        <ul class="aj-nav-list">
+          <li class="aj-nav-item"><a href="episodios.html" class="aj-nav-link" style="color: var(--accent-blue);">Todos los episodios</a></li>
+          <li class="aj-nav-item"><a href="crianza.html" class="aj-nav-link">Crianza</a></li>
+          <li class="aj-nav-item"><a href="encuentros.html" class="aj-nav-link">Conversaciones en vivo</a></li>
+          <li class="aj-nav-item">
+            <a href="episodios.html?tema=jovenes" class="aj-nav-link">Jóvenes ▾</a>
+            <ul class="aj-submenu">
+              <li><a href="episodios.html?subtema=dilemas">Dilemas cotidianos</a></li>
+              <li><a href="episodios.html?subtema=adolescencia">A mi yo adolescente</a></li>
+            </ul>
+          </li>
+          <li class="aj-nav-item"><a href="guias.html" class="aj-nav-link">Guías prácticas</a></li>
+          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link">Sobre el proyecto</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <a href="apoyar.html" class="header-cta-donate">Apoyar</a>
+      <button
+        type="button"
+        id="menu-switch"
+        class="icon-btn"
+        aria-label="Abrir menú"
+        aria-controls="right-menu-wrapper"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===========================
+       BUSCADOR Y MENÚ OVERLAY
+       =========================== -->
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+    <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
+    <div class="search-box-inner">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside id="right-menu-wrapper" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
+    <button type="button" id="right-menu-close" class="overlay-close-btn" aria-label="Cerrar menú">✕</button>
+    <div class="right-menu-panel">
+      <div class="right-menu-links">
+        <a href="index.html">Inicio</a>
+        <a href="episodios.html">Todos los episodios</a>
+        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="encuentros.html">Conversaciones en vivo</a>
+        <a href="guias.html">Guías prácticas</a>
+        <a href="sobre-nosotros.html">Sobre el proyecto</a>
+        <a href="apoyar.html">Apoyar Lo Profundo</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       CONTENIDO PRINCIPAL
+       =========================== -->
+  <main id="main-content" role="main">
+    <section class="catalog-header">
+      <div class="aj-container">
+        <span class="hero-tag">Archivo audiovisual</span>
+        <h1 class="hero-title" style="margin-bottom: 10px;">Todos los episodios</h1>
+        <p class="hero-claim" style="margin-bottom: 0;">
+          Conversaciones pausadas con psicólogos, terapeutas e investigadores sobre cómo habitamos nuestras emociones, relaciones y etapas vitales.
+        </p>
+        <p id="catalog-count" class="catalog-count" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="aj-container">
+      <div class="filter-toolbar">
+        <div id="topic-filters" class="filter-pills" role="group" aria-label="Filtrar episodios por tema">
+          <button type="button" class="filter-pill is-active" data-topic="all">Todos</button>
+          <button type="button" class="filter-pill" data-topic="ansiedad">Ansiedad y control</button>
+          <button type="button" class="filter-pill" data-topic="limites">Vínculos y límites</button>
+          <button type="button" class="filter-pill" data-topic="descanso">Descanso y fatiga</button>
+          <button type="button" class="filter-pill" data-topic="duelo">Duelo y cambios</button>
+          <button type="button" class="filter-pill" data-topic="jovenes">Jóvenes y autoexigencia</button>
+          <button type="button" class="filter-pill" data-topic="crianza">Crianza</button>
+        </div>
+
+        <input
+          type="search"
+          id="catalog-filter-input"
+          class="catalog-search"
+          placeholder="Filtrar por título o invitado..."
+          aria-label="Filtrar episodios por título o invitado"
+        />
+      </div>
+
+      <div id="episodes-grid" class="episodes-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- ===========================
+       FOOTER
+       =========================== -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="aj-container">
+      <div class="footer-top">
+        <a href="index.html" class="aj-logo"><span>Lo Profundo</span></a>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
+          <a href="episodios.html">Episodios</a>
+          <a href="crianza.html">Crianza</a>
+          <a href="encuentros.html">En vivo</a>
+          <a href="guias.html">Guías</a>
+          <a href="apoyar.html">Apoyar</a>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <nav class="footer-legal" aria-label="Información legal">
+          <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
+          <a href="sobre-nosotros.html#privacidad">Privacidad</a>
+          <a href="sobre-nosotros.html#cookies">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const grid = document.getElementById('episodes-grid');
+      const countEl = document.getElementById('catalog-count');
+      const filterBtns = document.querySelectorAll('.filter-pill');
+      const filterInput = document.getElementById('catalog-filter-input');
+
+      const params = new URLSearchParams(window.location.search);
+      const paramTema = params.get('tema');
+      const paramSubtema = params.get('subtema');
+
+      let activeTopic = 'all';
+      if (paramTema === 'jovenes' || paramSubtema === 'dilemas' || paramSubtema === 'adolescencia') {
+        activeTopic = 'jovenes';
+      }
+
+      let allEpisodes = [];
+
+      try {
+        const res = await fetch('js/data/episodios.json');
+        allEpisodes = res.ok ? await res.json() : [];
+      } catch {
+        allEpisodes = [];
+      }
+
+      const renderCards = (items) => {
+        if (!grid) return;
+
+        if (!items.length) {
+          grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">No hay episodios que coincidan con este filtro.</p>`;
+          if (countEl) countEl.textContent = '0 episodios mostrados';
+          return;
+        }
+
+        grid.innerHTML = items
+          .map(
+            (ep) => `
+            <article>
+              <a href="${ep.url || `episodio-detalle.html?id=${encodeURIComponent(ep.id)}`}" class="episode-card">
+                <div class="episode-thumb">
+                  <img src="${ep.thumb}" alt="${ep.title}" loading="lazy" />
+                  <span class="episode-play-badge" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                  </span>
+                  ${ep.duration ? `<span class="episode-duration">${ep.duration}</span>` : ''}
+                </div>
+                <h2 class="episode-title">${ep.title}</h2>
+                <p class="episode-meta">
+                  ${ep.guest || ''}
+                  ${ep.role ? `<span class="episode-role">${ep.role}</span>` : ''}
+                </p>
+              </a>
+            </article>`
+          )
+          .join('');
+
+        if (countEl) {
+          countEl.textContent = `Mostrando ${items.length} de ${allEpisodes.length} episodios`;
+        }
+      };
+
+      const applyFilters = () => {
+        const text = (filterInput?.value || '').trim().toLowerCase();
+
+        const filtered = allEpisodes.filter((ep) => {
+          const topicMatch = activeTopic === 'all' || ep.topic === activeTopic;
+          const textMatch =
+            !text ||
+            [ep.title, ep.guest, ep.role, ep.category]
+              .filter(Boolean)
+              .some((field) => field.toLowerCase().includes(text));
+          return topicMatch && textMatch;
+        });
+
+        renderCards(filtered);
+      };
+
+      // Sincronizar píldora inicial si viene por URL
+      filterBtns.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.topic === activeTopic);
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          activeTopic = btn.dataset.topic || 'all';
+          applyFilters();
+        });
+      });
+
+      filterInput?.addEventListener('input', applyFilters);
+
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Episodio — Lo Profundo</title>
+  <meta
+    name="description"
+    content="Escucha y mira la conversación completa en Lo Profundo: notas clínicas, ideas clave y episodios relacionados."
+  />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    .player-stage {
+      background: linear-gradient(180deg, #09101a 0%, var(--bg-primary) 100%);
+      padding-block: clamp(28px, 4vw, 48px) 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .player-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #050a12;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .player-poster-overlay {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .player-poster-overlay img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+
+    .player-play-cta {
+      position: absolute;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 28px;
+      border-radius: var(--radius-md);
+      background-color: rgba(15, 25, 39, 0.88);
+      border: 1px solid var(--accent-blue);
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .player-poster-overlay:hover .player-play-cta {
+      transform: scale(1.04);
+      background-color: var(--bg-secondary);
+    }
+
+    .player-play-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+      color: var(--bg-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .episode-header-info {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .episode-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-block: clamp(32px, 5vw, 56px);
+    }
+
+    @media (min-width: 960px) {
+      .episode-detail-grid {
+        grid-template-columns: 1.45fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .key-takeaways {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-top: 20px;
+    }
+
+    .key-takeaways li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+    }
+
+    .key-takeaways li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .sidebar-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .related-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       HEADER PRINCIPAL
+       =========================== -->
+  <header id="main-header" class="aj-header" role="banner">
+    <div class="header-left">
+      <button
+        type="button"
+        id="search-box-toggle"
+        class="icon-btn"
+        aria-label="Abrir buscador"
+        aria-controls="search-box-layer"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
+        <img
+          src="assets/img/brand/logo-lo-profundo.svg"
+          alt="Lo Profundo"
+          width="32"
+          height="32"
+          onerror="this.style.display='none'"
+        />
+        <span>Lo Profundo</span>
+      </a>
+
+      <nav class="aj-nav" aria-label="Navegación principal">
+        <ul class="aj-nav-list">
+          <li class="aj-nav-item"><a href="episodios.html" class="aj-nav-link">Todos los episodios</a></li>
+          <li class="aj-nav-item"><a href="crianza.html" class="aj-nav-link">Crianza</a></li>
+          <li class="aj-nav-item"><a href="encuentros.html" class="aj-nav-link">Conversaciones en vivo</a></li>
+          <li class="aj-nav-item"><a href="guias.html" class="aj-nav-link">Guías prácticas</a></li>
+          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link">Sobre el proyecto</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <a href="apoyar.html" class="header-cta-donate">Apoyar</a>
+      <button
+        type="button"
+        id="menu-switch"
+        class="icon-btn"
+        aria-label="Abrir menú"
+        aria-controls="right-menu-wrapper"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===========================
+       BUSCADOR Y MENÚ OVERLAY
+       =========================== -->
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+    <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
+    <div class="search-box-inner">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside id="right-menu-wrapper" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
+    <button type="button" id="right-menu-close" class="overlay-close-btn" aria-label="Cerrar menú">✕</button>
+    <div class="right-menu-panel">
+      <div class="right-menu-links">
+        <a href="index.html">Inicio</a>
+        <a href="episodios.html">Todos los episodios</a>
+        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="encuentros.html">Conversaciones en vivo</a>
+        <a href="guias.html">Guías prácticas</a>
+        <a href="sobre-nosotros.html">Sobre el proyecto</a>
+        <a href="apoyar.html">Apoyar Lo Profundo</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       CONTENIDO PRINCIPAL
+       =========================== -->
+  <main id="main-content" role="main">
+
+    <!-- Reproductor y cabecera del episodio -->
+    <section class="player-stage">
+      <div class="aj-container">
+        <div style="margin-bottom: 14px;">
+          <a href="episodios.html" class="btn-secondary">← Volver a episodios</a>
+        </div>
+
+        <div id="player-frame" class="player-frame">
+          <div id="player-poster" class="player-poster-overlay" role="button" tabindex="0" aria-label="Reproducir episodio">
+            <img id="ep-poster-img" src="assets/img/episodios/ep-101.jpg" alt="Portada del episodio" />
+            <div class="player-play-cta">
+              <span class="player-play-circle" aria-hidden="true">▶</span>
+              <span style="font-family: var(--font-headline); text-transform: uppercase; letter-spacing: 0.06em;">
+                Reproducir conversación
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="episode-header-info">
+          <div>
+            <span id="ep-category" class="hero-tag">Salud emocional</span>
+            <h1 id="ep-title" class="hero-title" style="font-size: clamp(1.9rem, 4.2vw, 3.1rem); margin-bottom: 8px;">
+              Cargando episodio…
+            </h1>
+            <p id="ep-guest" class="hero-guest-name" style="font-size: 1.1rem;"></p>
+            <p id="ep-role" class="hero-guest-role"></p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <span id="ep-duration" class="btn-secondary" style="cursor: default;">--:--</span>
+            <a href="apoyar.html" class="header-cta-donate" style="display: inline-flex; padding: 9px 16px;">
+              Apoyar este contenido
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notas, ideas clave y caja lateral -->
+    <section class="aj-container episode-detail-grid">
+      <div>
+        <h2 class="section-heading" style="margin-bottom: 12px;">Sobre esta conversación</h2>
+        <p id="ep-summary" style="color: var(--text-secondary); font-size: 1.03rem;">
+          Una exploración pausada sobre cómo operan nuestras respuestas emocionales frente al estrés, la incertidumbre y las exigencias cotidianas, con claves prácticas para recuperar margen de elección.
+        </p>
+
+        <div class="key-takeaways">
+          <h3 class="guide-title" style="margin-bottom: 12px;">Puntos clave para llevar contigo</h3>
+          <ul id="ep-takeaways">
+            <li>Identificar qué función cumple la emoción antes de intentar suprimirla de inmediato.</li>
+            <li>Diferenciar entre responsabilidad real y control ilusorio sobre variables externas.</li>
+            <li>Incorporar pausas breves que regulen el sistema nervioso en momentos de saturación.</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="sidebar-box">
+        <span class="donation-eyebrow" style="margin-bottom: 0;">Acompañamiento responsable</span>
+        <h3 class="guide-title">¿Necesitas orientación clínica?</h3>
+        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+          Los episodios de <strong>Lo Profundo</strong> tienen fines psicoeducativos y de reflexión; no reemplazan una evaluación ni psicoterapia individual. Si atraviesas malestar intenso o una crisis, busca apoyo profesional o líneas de ayuda locales.
+        </p>
+        <a href="guias.html" class="btn-secondary" style="justify-content: center;">Ver guías prácticas</a>
+        <a href="apoyar.html" class="btn-primary" style="justify-content: center;">Sostener Lo Profundo</a>
+      </aside>
+    </section>
+
+    <!-- Episodios relacionados -->
+    <section class="section-block" style="padding-top: 8px;" aria-labelledby="heading-relacionados">
+      <div class="aj-container">
+        <div class="section-header">
+          <h2 id="heading-relacionados" class="section-heading">También te puede interesar</h2>
+          <a href="episodios.html" class="btn-secondary">Ver todos</a>
+        </div>
+        <div id="related-grid" class="related-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===========================
+       FOOTER
+       =========================== -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="aj-container">
+      <div class="footer-top">
+        <a href="index.html" class="aj-logo"><span>Lo Profundo</span></a>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
+          <a href="episodios.html">Episodios</a>
+          <a href="crianza.html">Crianza</a>
+          <a href="encuentros.html">En vivo</a>
+          <a href="guias.html">Guías</a>
+          <a href="apoyar.html">Apoyar</a>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <nav class="footer-legal" aria-label="Información legal">
+          <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
+          <a href="sobre-nosotros.html#privacidad">Privacidad</a>
+          <a href="sobre-nosotros.html#cookies">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = params.get('id');
+
+      let episodes = [];
+      try {
+        const res = await fetch('js/data/episodios.json');
+        episodes = res.ok ? await res.json() : [];
+      } catch {
+        episodes = [];
+      }
+
+      const current =
+        episodes.find((ep) => ep.id === requestedId) ||
+        episodes[0] || {
+          id: 'ep-01',
+          title: 'Conversación de Lo Profundo',
+          guest: 'Invitado especial',
+          role: 'Psicología y bienestar',
+          category: 'Salud emocional',
+          duration: '45:00',
+          thumb: 'assets/img/episodios/ep-101.jpg'
+        };
+
+      document.title = `${current.title} — Lo Profundo`;
+
+      const titleEl = document.getElementById('ep-title');
+      const guestEl = document.getElementById('ep-guest');
+      const roleEl = document.getElementById('ep-role');
+      const catEl = document.getElementById('ep-category');
+      const durEl = document.getElementById('ep-duration');
+      const posterImg = document.getElementById('ep-poster-img');
+      const playerFrame = document.getElementById('player-frame');
+      const playerPoster = document.getElementById('player-poster');
+
+      if (titleEl) titleEl.textContent = current.title;
+      if (guestEl) guestEl.textContent = current.guest || '';
+      if (roleEl) roleEl.textContent = current.role || '';
+      if (catEl) catEl.textContent = current.category || 'Lo Profundo';
+      if (durEl) durEl.textContent = current.duration ? `Duración: ${current.duration}` : 'Episodio';
+      if (posterImg && current.thumb) {
+        posterImg.src = current.thumb;
+        posterImg.alt = current.title;
+      }
+
+      // Al pulsar reproducir, si el episodio tiene videoUrl o youtubeId monta el reproductor; si no, muestra aviso listo para conectar media
+      const activatePlayer = () => {
+        if (!playerFrame) return;
+        if (current.youtubeId) {
+          playerFrame.innerHTML = `
+            <iframe
+              src="https://www.youtube.com/embed/${encodeURIComponent(current.youtubeId)}?autoplay=1"
+              title="${current.title}"
+              style="width:100%; height:100%; border:0;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>`;
+        } else if (current.videoUrl) {
+          playerFrame.innerHTML = `
+            <video src="${current.videoUrl}" controls autoplay style="width:100%; height:100%; background:#000;"></video>`;
+        } else {
+          playerFrame.innerHTML = `
+            <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; gap:12px; background:var(--bg-secondary);">
+              <span class="hero-tag" style="margin-bottom:0;">Reproductor listo para vincular</span>
+              <p style="max-width:46ch; color:var(--text-secondary);">
+                Agrega <code>"youtubeId"</code> o <code>"videoUrl"</code> a este episodio en <strong>js/data/episodios.json</strong> para reproducirlo aquí automáticamente.
+              </p>
+            </div>`;
+        }
+      };
+
+      playerPoster?.addEventListener('click', activatePlayer);
+      playerPoster?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activatePlayer();
+        }
+      });
+
+      // Episodios relacionados
+      const relatedGrid = document.getElementById('related-grid');
+      if (relatedGrid && episodes.length) {
+        const others = episodes.filter((ep) => ep.id !== current.id).slice(0, 4);
+        relatedGrid.innerHTML = others
+          .map(
+            (ep) => `
+            <article>
+              <a href="${ep.url || `episodio-detalle.html?id=${encodeURIComponent(ep.id)}`}" class="episode-card">
+                <div class="episode-thumb">
+                  <img src="${ep.thumb}" alt="${ep.title}" loading="lazy" />
+                  <span class="episode-play-badge" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                  </span>
+                  ${ep.duration ? `<span class="episode-duration">${ep.duration}</span>` : ''}
+                </div>
+                <h3 class="episode-title">${ep.title}</h3>
+                <p class="episode-meta">${ep.guest || ''}</p>
+              </a>
+            </article>`
+          )
+          .join('');
+      }
+    });
+  </script>
+</body>
+</html>

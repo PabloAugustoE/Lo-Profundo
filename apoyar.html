@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apoyar el proyecto — Lo Profundo</title>
+  <meta
+    name="description"
+    content="Sostén la producción independiente de Lo Profundo. Tu aporte voluntario mantiene las conversaciones, guías y recursos de salud mental abiertos para todos."
+  />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/donations.css" />
+
+  <style>
+    .support-hero {
+      padding-block: clamp(40px, 6vw, 72px) 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-block: clamp(32px, 5vw, 56px);
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .support-grid {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 48px;
+      }
+    }
+
+    .method-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .method-tab {
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-secondary);
+      font-family: var(--font-headline);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .method-tab.is-active {
+      border-color: var(--accent-blue);
+      background-color: rgba(56, 189, 248, 0.16);
+      color: var(--accent-blue);
+    }
+
+    .method-detail {
+      display: none;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .method-detail.is-active {
+      display: block;
+    }
+
+    .copy-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .transparency-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .transparency-cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .transparency-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .transparency-pct {
+      font-family: var(--font-headline);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .newsletter-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(24px, 4vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .newsletter-form input[type="email"] {
+      flex: 1 1 240px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       HEADER PRINCIPAL
+       =========================== -->
+  <header id="main-header" class="aj-header" role="banner">
+    <div class="header-left">
+      <button
+        type="button"
+        id="search-box-toggle"
+        class="icon-btn"
+        aria-label="Abrir buscador"
+        aria-controls="search-box-layer"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
+        <img
+          src="assets/img/brand/logo-lo-profundo.svg"
+          alt="Lo Profundo"
+          width="32"
+          height="32"
+          onerror="this.style.display='none'"
+        />
+        <span>Lo Profundo</span>
+      </a>
+
+      <nav class="aj-nav" aria-label="Navegación principal">
+        <ul class="aj-nav-list">
+          <li class="aj-nav-item"><a href="episodios.html" class="aj-nav-link">Todos los episodios</a></li>
+          <li class="aj-nav-item"><a href="crianza.html" class="aj-nav-link">Crianza</a></li>
+          <li class="aj-nav-item"><a href="encuentros.html" class="aj-nav-link">Conversaciones en vivo</a></li>
+          <li class="aj-nav-item"><a href="guias.html" class="aj-nav-link">Guías prácticas</a></li>
+          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link">Sobre el proyecto</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <a href="#checkout-panel" class="header-cta-donate">Aportar</a>
+
+      <button
+        type="button"
+        id="menu-switch"
+        class="icon-btn"
+        aria-label="Abrir menú"
+        aria-controls="right-menu-wrapper"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===========================
+       BUSCADOR Y MENÚ OVERLAY
+       =========================== -->
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+    <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
+    <div class="search-box-inner">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside id="right-menu-wrapper" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
+    <button type="button" id="right-menu-close" class="overlay-close-btn" aria-label="Cerrar menú">✕</button>
+    <div class="right-menu-panel">
+      <div class="right-menu-links">
+        <a href="index.html">Inicio</a>
+        <a href="episodios.html">Todos los episodios</a>
+        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="encuentros.html">Conversaciones en vivo</a>
+        <a href="guias.html">Guías prácticas</a>
+        <a href="sobre-nosotros.html">Sobre el proyecto</a>
+        <a href="apoyar.html">Apoyar Lo Profundo</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       CONTENIDO PRINCIPAL
+       =========================== -->
+  <main id="main-content" role="main">
+
+    <section class="support-hero">
+      <div class="aj-container">
+        <p class="donation-eyebrow">Comunidad y sostenibilidad</p>
+        <h1 class="hero-title" style="max-width: 18ch;">Tu apoyo mantiene abierta esta conversación</h1>
+        <p class="hero-claim" style="margin-bottom: 0;">
+          Lo Profundo no es una clínica ni un servicio de urgencias; es un espacio independiente de divulgación psicológica y acompañamiento cultural creado para que hablar de salud mental no tenga barreras económicas.
+        </p>
+      </div>
+    </section>
+
+    <section class="aj-container support-grid">
+      <!-- Columna izquierda: Transparencia y destino de fondos -->
+      <div>
+        <h2 class="section-heading" style="margin-bottom: 14px;">¿A dónde va cada aporte?</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 18px;">
+          Creemos en la claridad total. Cada contribución financia directamente las horas de investigación, grabación, edición y diseño de materiales abiertos para toda la comunidad.
+        </p>
+
+        <div class="transparency-cards">
+          <div class="transparency-card">
+            <div class="transparency-pct">55%</div>
+            <h3 class="episode-title" style="margin-bottom: 4px;">Producción y edición</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Audio, video, transcripciones y accesibilidad de cada episodio semanal.</p>
+          </div>
+          <div class="transparency-card">
+            <div class="transparency-pct">30%</div>
+            <h3 class="episode-title" style="margin-bottom: 4px;">Guías y recursos</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Diseño de cuadernos prácticos y rutas psicoeducativas gratuitas.</p>
+          </div>
+          <div class="transparency-card">
+            <div class="transparency-pct">15%</div>
+            <h3 class="episode-title" style="margin-bottom: 4px;">Infraestructura</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Alojamiento web, distribución de podcast y encuentros abiertos.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px; padding: 18px; border-left: 3px solid var(--accent-blue); background-color: var(--bg-secondary); border-radius: var(--radius-sm);">
+          <strong style="font-family: var(--font-headline); text-transform: uppercase; letter-spacing: 0.04em;">Nota importante</strong>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">
+            Las aportaciones son voluntarias y respaldan la labor editorial y educativa del proyecto. No constituyen pago por consulta psicológica individual.
+          </p>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Panel interactivo de contribución -->
+      <div id="checkout-panel" class="donation-panel">
+        <div class="frequency-toggle" role="group" aria-label="Frecuencia de aporte">
+          <button type="button" class="freq-btn is-active" data-freq="once">Aporte único</button>
+          <button type="button" class="freq-btn" data-freq="monthly">Mensual</button>
+        </div>
+
+        <div class="amount-grid" role="group" aria-label="Montos sugeridos">
+          <button type="button" class="amount-btn" data-amount="5">$5</button>
+          <button type="button" class="amount-btn is-selected" data-amount="10">$10</button>
+          <button type="button" class="amount-btn" data-amount="25">$25</button>
+          <button type="button" class="amount-btn" data-amount="50">$50</button>
+        </div>
+
+        <label class="custom-amount-wrap" for="support-custom-amount">
+          <span>$</span>
+          <input
+            type="number"
+            id="support-custom-amount"
+            min="1"
+            step="any"
+            placeholder="Otro monto (USD)"
+            inputmode="decimal"
+          />
+        </label>
+
+        <div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">
+            Elige tu medio de aporte
+          </p>
+          <div class="method-tabs" role="tablist">
+            <button type="button" class="method-tab is-active" data-method="card">Tarjeta / PayPal</button>
+            <button type="button" class="method-tab" data-method="bank">Transferencia</button>
+            <button type="button" class="method-tab" data-method="crypto">USDT / USDC</button>
+          </div>
+        </div>
+
+        <!-- Detalle Método 1: Tarjeta / PayPal -->
+        <div class="method-detail is-active" data-method-panel="card">
+          <p>Serás redirigido a la pasarela segura para completar tu contribución con tarjeta internacional o cuenta PayPal.</p>
+          <a
+            id="external-checkout-link"
+            href="https://www.paypal.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            style="justify-content: center; width: 100%; margin-top: 14px;"
+          >
+            Completar aporte de $10 USD
+          </a>
+        </div>
+
+        <!-- Detalle Método 2: Transferencia -->
+        <div class="method-detail" data-method-panel="bank">
+          <p>Puedes realizar una transferencia directa (Ecuador / red interbancaria):</p>
+          <div class="copy-field">
+            <span id="bank-account-text">Banco Pichincha · Ahorros · 2200000000</span>
+            <button type="button" class="btn-secondary" data-copy-target="bank-account-text" style="padding: 4px 10px; font-size: 0.75rem;">
+              Copiar
+            </button>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
+            Titular: Proyecto Lo Profundo · Concepto: Aporte voluntario.
+          </p>
+        </div>
+
+        <!-- Detalle Método 3: Cripto / Estables -->
+        <div class="method-detail" data-method-panel="crypto">
+          <p>Envía <strong>USDT</strong> o <strong>USDC</strong> (Red Arbitrum / Polygon / TRC20):</p>
+          <div class="copy-field">
+            <span id="wallet-address-text">0x000000000000000000000000000000000000LoPr</span>
+            <button type="button" class="btn-secondary" data-copy-target="wallet-address-text" style="padding: 4px 10px; font-size: 0.75rem;">
+              Copiar
+            </button>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
+            Verifica siempre la red antes de confirmar el envío.
+          </p>
+        </div>
+
+        <div id="support-status" class="donation-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         NEWSLETTER (#newsletter)
+         =========================== -->
+    <section id="newsletter" class="section-block" aria-labelledby="heading-newsletter">
+      <div class="aj-container">
+        <div class="newsletter-card">
+          <div>
+            <p class="donation-eyebrow">Carta semanal</p>
+            <h2 id="heading-newsletter" class="section-heading">Apuntes de Lo Profundo en tu correo</h2>
+            <p style="color: var(--text-secondary); max-width: 62ch; margin-top: 6px;">
+              Una vez por semana compartimos el resumen clínico del nuevo episodio, una pregunta para reflexionar y una herramienta breve de autocuidado. Sin ruido ni spam.
+            </p>
+          </div>
+
+          <form id="newsletter-form" class="newsletter-form">
+            <input type="email" id="newsletter-email" required placeholder="tu@correo.com" aria-label="Correo electrónico" />
+            <button type="submit" class="btn-primary">Suscribirme gratis</button>
+          </form>
+          <p id="newsletter-feedback" class="donation-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===========================
+       FOOTER
+       =========================== -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="aj-container">
+      <div class="footer-top">
+        <a href="index.html" class="aj-logo">
+          <span>Lo Profundo</span>
+        </a>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
+          <a href="episodios.html">Episodios</a>
+          <a href="crianza.html">Crianza</a>
+          <a href="encuentros.html">En vivo</a>
+          <a href="guias.html">Guías</a>
+          <a href="apoyar.html">Apoyar</a>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <nav class="footer-legal" aria-label="Información legal">
+          <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
+          <a href="sobre-nosotros.html#privacidad">Privacidad</a>
+          <a href="sobre-nosotros.html#cookies">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script global -->
+  <script src="js/main.js"></script>
+
+  <!-- Lógica específica de apoyar.html -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const initialAmount = parseFloat(params.get('amount'));
+      const initialFreq = params.get('freq');
+
+      const freqBtns = document.querySelectorAll('.freq-btn');
+      const amountBtns = document.querySelectorAll('.amount-btn');
+      const customInput = document.getElementById('support-custom-amount');
+      const checkoutLink = document.getElementById('external-checkout-link');
+      const statusEl = document.getElementById('support-status');
+
+      let state = {
+        amount: Number.isFinite(initialAmount) && initialAmount > 0 ? initialAmount : 10,
+        freq: initialFreq === 'monthly' ? 'monthly' : 'once'
+      };
+
+      const syncUI = () => {
+        freqBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.freq === state.freq));
+
+        let matchedPreset = false;
+        amountBtns.forEach((b) => {
+          const isMatch = Number(b.dataset.amount) === state.amount;
+          b.classList.toggle('is-selected', isMatch);
+          if (isMatch) matchedPreset = true;
+        });
+
+        if (!matchedPreset && customInput && state.amount > 0) {
+          customInput.value = state.amount;
+        }
+
+        const freqLabel = state.freq === 'monthly' ? '/ mes' : '(único)';
+        if (checkoutLink) {
+          checkoutLink.textContent = state.amount > 0
+            ? `Completar aporte de $${state.amount} USD ${freqLabel}`
+            : 'Selecciona un monto válido';
+        }
+        if (statusEl) {
+          statusEl.textContent = state.amount > 0
+            ? `Resumen listo: $${state.amount} USD ${freqLabel}.`
+            : 'Ingresa un monto mayor a $0.';
+        }
+      };
+
+      freqBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.freq = btn.dataset.freq || 'once';
+          syncUI();
+        });
+      });
+
+      amountBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.amount = Number(btn.dataset.amount || 10);
+          if (customInput) customInput.value = '';
+          syncUI();
+        });
+      });
+
+      customInput?.addEventListener('input', () => {
+        const val = parseFloat(customInput.value);
+        state.amount = Number.isFinite(val) && val > 0 ? val : 0;
+        syncUI();
+      });
+
+      // Tabs de métodos de pago
+      const methodTabs = document.querySelectorAll('.method-tab');
+      const methodPanels = document.querySelectorAll('.method-detail');
+
+      methodTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.method;
+          methodTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+          methodPanels.forEach((p) => p.classList.toggle('is-active', p.dataset.methodPanel === target));
+        });
+      });
+
+      // Botones de copiar cuenta/wallet
+      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const el = document.getElementById(btn.dataset.copyTarget);
+          if (!el) return;
+          try {
+            await navigator.clipboard.writeText(el.textContent.trim());
+            const prev = btn.textContent;
+            btn.textContent = 'Copiado';
+            setTimeout(() => (btn.textContent = prev), 1800);
+          } catch {
+            statusEl.textContent = 'No se pudo copiar automáticamente; selecciona el texto manualmente.';
+          }
+        });
+      });
+
+      // Formulario Newsletter
+      const nlForm = document.getElementById('newsletter-form');
+      const nlEmail = document.getElementById('newsletter-email');
+      const nlFeedback = document.getElementById('newsletter-feedback');
+
+      nlForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!nlEmail?.value) return;
+        nlFeedback.textContent = `¡Gracias! Hemos registrado ${nlEmail.value} para los próximos apuntes semanales.`;
+        nlEmail.value = '';
+      });
+
+      syncUI();
+    });
+  </script>
+</body>
+</html>

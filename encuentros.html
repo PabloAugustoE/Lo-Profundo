@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversaciones en vivo — Lo Profundo</title>
+  <meta
+    name="description"
+    content="Conversaciones en vivo de Lo Profundo: foros abiertos, diálogos con especialistas y sesiones de preguntas con el público sobre salud mental."
+  />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    .live-hero {
+      padding-block: clamp(40px, 6vw, 72px) 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(21, 34, 53, 0.9) 0%, var(--bg-primary) 100%);
+    }
+
+    .live-featured {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 24px;
+      padding: 24px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .live-featured {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-headline);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+      box-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .live-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .live-filter-btn {
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-secondary);
+      font-family: var(--font-headline);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .live-filter-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .live-filter-btn.is-active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--bg-primary);
+    }
+
+    .live-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px 22px;
+      padding-block: 36px 48px;
+    }
+
+    @media (min-width: 640px) {
+      .live-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .live-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .live-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .live-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .live-card.is-selected {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+
+    .question-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(24px, 4vw, 40px);
+      margin-bottom: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .question-box {
+        grid-template-columns: 1fr 1.1fr;
+        align-items: center;
+      }
+    }
+
+    .question-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .question-form input,
+    .question-form textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       HEADER PRINCIPAL
+       =========================== -->
+  <header id="main-header" class="aj-header" role="banner">
+    <div class="header-left">
+      <button
+        type="button"
+        id="search-box-toggle"
+        class="icon-btn"
+        aria-label="Abrir buscador"
+        aria-controls="search-box-layer"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
+        <img
+          src="assets/img/brand/logo-lo-profundo.svg"
+          alt="Lo Profundo"
+          width="32"
+          height="32"
+          onerror="this.style.display='none'"
+        />
+        <span>Lo Profundo</span>
+      </a>
+
+      <nav class="aj-nav" aria-label="Navegación principal">
+        <ul class="aj-nav-list">
+          <li class="aj-nav-item"><a href="episodios.html" class="aj-nav-link">Todos los episodios</a></li>
+          <li class="aj-nav-item"><a href="crianza.html" class="aj-nav-link">Crianza</a></li>
+          <li class="aj-nav-item"><a href="encuentros.html" class="aj-nav-link" style="color: var(--accent-blue);">Conversaciones en vivo</a></li>
+          <li class="aj-nav-item"><a href="guias.html" class="aj-nav-link">Guías prácticas</a></li>
+          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link">Sobre el proyecto</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <a href="apoyar.html" class="header-cta-donate">Apoyar</a>
+      <button
+        type="button"
+        id="menu-switch"
+        class="icon-btn"
+        aria-label="Abrir menú"
+        aria-controls="right-menu-wrapper"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===========================
+       BUSCADOR Y MENÚ OVERLAY
+       =========================== -->
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+    <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
+    <div class="search-box-inner">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside id="right-menu-wrapper" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
+    <button type="button" id="right-menu-close" class="overlay-close-btn" aria-label="Cerrar menú">✕</button>
+    <div class="right-menu-panel">
+      <div class="right-menu-links">
+        <a href="index.html">Inicio</a>
+        <a href="episodios.html">Todos los episodios</a>
+        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="encuentros.html">Conversaciones en vivo</a>
+        <a href="guias.html">Guías prácticas</a>
+        <a href="sobre-nosotros.html">Sobre el proyecto</a>
+        <a href="apoyar.html">Apoyar Lo Profundo</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       CONTENIDO PRINCIPAL
+       =========================== -->
+  <main id="main-content" role="main">
+    <section class="live-hero">
+      <div class="aj-container">
+        <div class="live-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Encuentros, foros y charlas abiertas</span>
+        </div>
+        <h1 class="hero-title" style="margin-bottom: 10px;">Conversaciones en vivo</h1>
+        <p class="hero-claim" style="margin-bottom: 0;">
+          Espacios de diálogo extendido donde especialistas y audiencia abordan preguntas reales sobre ansiedad, duelos, cambios de etapa y salud mental cotidiana.
+        </p>
+
+        <div class="live-featured">
+          <a href="episodio-detalle.html?id=ev-01" class="episode-thumb">
+            <img src="assets/img/episodios/ev-01.jpg" alt="Foro abierto: entender la ansiedad más allá del síntoma" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">1:12:00</span>
+          </a>
+          <div>
+            <span class="hero-tag">Sesión destacada</span>
+            <h2 class="section-heading" style="font-size: clamp(1.4rem, 2.5vw, 2rem); margin-bottom: 10px;">
+              Foro abierto: entender la ansiedad más allá del síntoma
+            </h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">
+              Dra. Valeria Mendoza y Lucía Paredes responden preguntas enviadas por la comunidad sobre rumiación nocturna, somatización y cómo acompañar a alguien que atraviesa un pico ansioso.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="episodio-detalle.html?id=ev-01" class="btn-primary">▶ Ver grabación completa</a>
+              <a href="#enviar-pregunta" class="btn-secondary">Enviar una pregunta</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="aj-container">
+      <div class="live-filter-bar" role="group" aria-label="Filtrar conversaciones en vivo">
+        <button type="button" class="live-filter-btn is-active" data-format="all">Todas las sesiones</button>
+        <button type="button" class="live-filter-btn" data-format="foro">Foros abiertos</button>
+        <button type="button" class="live-filter-btn" data-format="dialogo">Diálogos</button>
+        <button type="button" class="live-filter-btn" data-format="preguntas">Preguntas del público</button>
+      </div>
+
+      <div id="live-grid" class="live-grid">
+        <!-- ev-01 -->
+        <article class="live-card" data-live-id="ev-01" data-format="foro">
+          <a href="episodio-detalle.html?id=ev-01" class="episode-thumb">
+            <img src="assets/img/episodios/ev-01.jpg" alt="Foro abierto sobre ansiedad" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">1:12:00</span>
+          </a>
+          <span class="hero-tag" style="margin-bottom: 0;">Foro abierto</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=ev-01">Foro abierto: entender la ansiedad más allá del síntoma</a>
+          </h2>
+          <p class="episode-meta">Dra. Valeria Mendoza y Lucía Paredes</p>
+        </article>
+
+        <!-- ev-02 -->
+        <article class="live-card" data-live-id="ev-02" data-format="dialogo">
+          <a href="episodio-detalle.html?id=ev-02" class="episode-thumb">
+            <img src="assets/img/episodios/ev-02.jpg" alt="Reinventarse a los 25, 35 o 50 años" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">58:30</span>
+          </a>
+          <span class="hero-tag" style="margin-bottom: 0;">Diálogo</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=ev-02">Reinventarse a los 25, 35 o 50 años</a>
+          </h2>
+          <p class="episode-meta">Mateo Villalobos y Andrés Quiroga</p>
+        </article>
+
+        <!-- ev-03 -->
+        <article class="live-card" data-live-id="ev-03" data-format="dialogo">
+          <a href="episodio-detalle.html?id=ev-03" class="episode-thumb">
+            <img src="assets/img/episodios/ev-03.jpg" alt="Entre la culpa constructiva y el castigo interno" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">1:04:15</span>
+          </a>
+          <span class="hero-tag" style="margin-bottom: 0;">Diálogo</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=ev-03">Entre la culpa constructiva y el castigo interno</a>
+          </h2>
+          <p class="episode-meta">Camila Narváez y Mateo Villalobos</p>
+        </article>
+
+        <!-- ev-04 -->
+        <article class="live-card" data-live-id="ev-04" data-format="foro">
+          <a href="episodio-detalle.html?id=ev-04" class="episode-thumb">
+            <img src="assets/img/episodios/ev-04.jpg" alt="Cultura laboral, presión y bienestar psicológico" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">49:50</span>
+          </a>
+          <span class="hero-tag" style="margin-bottom: 0;">Foro abierto</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=ev-04">Cultura laboral, presión y bienestar psicológico</a>
+          </h2>
+          <p class="episode-meta">Lucía Paredes y Diego Santamaría</p>
+        </article>
+
+        <!-- ev-05 -->
+        <article class="live-card" data-live-id="ev-05" data-format="preguntas">
+          <a href="episodio-detalle.html?id=ev-05" class="episode-thumb">
+            <img src="assets/img/episodios/ev-05.jpg" alt="Preguntas sin filtro del público de Lo Profundo" loading="lazy" />
+            <span class="episode-play-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+            </span>
+            <span class="episode-duration">1:18:20</span>
+          </a>
+          <span class="hero-tag" style="margin-bottom: 0;">Preguntas del público</span>
+          <h2 class="episode-title">
+            <a href="episodio-detalle.html?id=ev-05">Preguntas sin filtro del público de Lo Profundo</a>
+          </h2>
+          <p class="episode-meta">Equipo clínico invitado</p>
+        </article>
+      </div>
+
+      <!-- Formulario para enviar preguntas a próximas sesiones -->
+      <div id="enviar-pregunta" class="question-box">
+        <div>
+          <p class="donation-eyebrow">Participación abierta</p>
+          <h2 class="section-heading" style="font-size: 1.65rem; margin-bottom: 10px;">
+            ¿Qué tema te gustaría abordar en vivo?
+          </h2>
+          <p style="color: var(--text-secondary);">
+            Las inquietudes enviadas por la comunidad inspiran nuestros próximos encuentros. Puedes escribir de forma anónima o con tu nombre.
+          </p>
+        </div>
+
+        <form id="question-form" class="question-form">
+          <input type="text" id="question-alias" placeholder="Nombre o alias (opcional)" aria-label="Nombre o alias" />
+          <textarea
+            id="question-text"
+            rows="3"
+            required
+            placeholder="Escribe tu pregunta o el tema que te gustaría escuchar..."
+            aria-label="Tu pregunta o tema"
+          ></textarea>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <button type="submit" class="btn-primary">Enviar propuesta</button>
+            <span id="question-feedback" class="donation-feedback" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===========================
+       FOOTER
+       =========================== -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="aj-container">
+      <div class="footer-top">
+        <a href="index.html" class="aj-logo"><span>Lo Profundo</span></a>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
+          <a href="episodios.html">Episodios</a>
+          <a href="crianza.html">Crianza</a>
+          <a href="encuentros.html">En vivo</a>
+          <a href="guias.html">Guías</a>
+          <a href="apoyar.html">Apoyar</a>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <nav class="footer-legal" aria-label="Información legal">
+          <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
+          <a href="sobre-nosotros.html#privacidad">Privacidad</a>
+          <a href="sobre-nosotros.html#cookies">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterBtns = document.querySelectorAll('.live-filter-btn');
+      const cards = document.querySelectorAll('.live-card');
+      const params = new URLSearchParams(window.location.search);
+      const selectedId = params.get('id');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const format = btn.dataset.format;
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+
+          cards.forEach((card) => {
+            const match = format === 'all' || card.dataset.format === format;
+            card.style.display = match ? '' : 'none';
+          });
+        });
+      });
+
+      if (selectedId) {
+        const target = document.querySelector(`.live-card[data-live-id="${CSS.escape(selectedId)}"]`);
+        if (target) {
+          target.classList.add('is-selected');
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      const qForm = document.getElementById('question-form');
+      const qText = document.getElementById('question-text');
+      const qFeedback = document.getElementById('question-feedback');
+
+      qForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!qText?.value.trim()) return;
+        qFeedback.textContent = 'Tu propuesta ha quedado registrada para la próxima planificación.';
+        qForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>

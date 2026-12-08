@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre el proyecto — Lo Profundo</title>
+  <meta
+    name="description"
+    content="Conoce el propósito, los principios editoriales, la orientación sobre salud mental y los textos legales de Lo Profundo."
+  />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    .about-hero {
+      padding-block: clamp(44px, 6vw, 76px) 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-block: 36px;
+    }
+
+    @media (min-width: 768px) {
+      .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pillar-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-num {
+      font-family: var(--font-headline);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+    }
+
+    .care-notice {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: clamp(22px, 3.5vw, 34px);
+      margin-bottom: 44px;
+    }
+
+    .legal-section {
+      padding-block: 28px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .legal-section h2 {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .legal-section p {
+      color: var(--text-secondary);
+      max-width: 78ch;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       HEADER PRINCIPAL
+       =========================== -->
+  <header id="main-header" class="aj-header" role="banner">
+    <div class="header-left">
+      <button
+        type="button"
+        id="search-box-toggle"
+        class="icon-btn"
+        aria-label="Abrir buscador"
+        aria-controls="search-box-layer"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
+        <img
+          src="assets/img/brand/logo-lo-profundo.svg"
+          alt="Lo Profundo"
+          width="32"
+          height="32"
+          onerror="this.style.display='none'"
+        />
+        <span>Lo Profundo</span>
+      </a>
+
+      <nav class="aj-nav" aria-label="Navegación principal">
+        <ul class="aj-nav-list">
+          <li class="aj-nav-item"><a href="episodios.html" class="aj-nav-link">Todos los episodios</a></li>
+          <li class="aj-nav-item"><a href="crianza.html" class="aj-nav-link">Crianza</a></li>
+          <li class="aj-nav-item"><a href="encuentros.html" class="aj-nav-link">Conversaciones en vivo</a></li>
+          <li class="aj-nav-item"><a href="guias.html" class="aj-nav-link">Guías prácticas</a></li>
+          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link" style="color: var(--accent-blue);">Sobre el proyecto</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <a href="apoyar.html" class="header-cta-donate">Apoyar</a>
+      <button
+        type="button"
+        id="menu-switch"
+        class="icon-btn"
+        aria-label="Abrir menú"
+        aria-controls="right-menu-wrapper"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===========================
+       BUSCADOR Y MENÚ OVERLAY
+       =========================== -->
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+    <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
+    <div class="search-box-inner">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside id="right-menu-wrapper" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
+    <button type="button" id="right-menu-close" class="overlay-close-btn" aria-label="Cerrar menú">✕</button>
+    <div class="right-menu-panel">
+      <div class="right-menu-links">
+        <a href="index.html">Inicio</a>
+        <a href="episodios.html">Todos los episodios</a>
+        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="encuentros.html">Conversaciones en vivo</a>
+        <a href="guias.html">Guías prácticas</a>
+        <a href="sobre-nosotros.html">Sobre el proyecto</a>
+        <a href="apoyar.html">Apoyar Lo Profundo</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       CONTENIDO PRINCIPAL
+       =========================== -->
+  <main id="main-content" role="main">
+    <section class="about-hero">
+      <div class="aj-container">
+        <span class="hero-tag">Propósito y mirada editorial</span>
+        <h1 class="hero-title" style="max-width: 18ch;">Conversar con calma sobre lo que rara vez se dice en voz alta</h1>
+        <p class="hero-claim" style="margin-bottom: 0;">
+          <strong>Lo Profundo</strong> nace como un espacio de divulgación psicológica, escucha pausada y reflexión humana frente a la prisa y el ruido cotidiano. Buscamos acercar herramientas comprensibles, rigurosas y empáticas sobre salud emocional, vínculos, crianza y bienestar.
+        </p>
+      </div>
+    </section>
+
+    <section class="aj-container">
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">PRINCIPIO 01</span>
+          <h2 class="guide-title">Rigor sin tecnicismos vacíos</h2>
+          <p class="guide-desc">
+            Traducimos conceptos de la psicología clínica, la terapia sistémica y el bienestar emocional a un lenguaje claro, honesto y aplicable a la vida real.
+          </p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-num">PRINCIPIO 02</span>
+          <h2 class="guide-title">Tiempo y profundidad</h2>
+          <p class="guide-desc">
+            Frente a los fragmentos rápidos y las respuestas mágicas, apostamos por conversaciones sostenidas que respetan la complejidad de cada historia.
+          </p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-num">PRINCIPIO 03</span>
+          <h2 class="guide-title">Acceso abierto y comunidad</h2>
+          <p class="guide-desc">
+            Mantenemos nuestros episodios y guías disponibles de forma libre, sostenidos por una comunidad que valora la divulgación responsable.
+          </p>
+        </article>
+      </div>
+
+      <div class="care-notice">
+        <p class="donation-eyebrow" style="margin-bottom: 6px;">Alcance psicoeducativo</p>
+        <h2 class="section-heading" style="font-size: 1.5rem; margin-bottom: 10px;">
+          Divulgación y orientación no clínica
+        </h2>
+        <p style="color: var(--text-secondary); max-width: 74ch; margin-bottom: 16px;">
+          El contenido publicado en <strong>Lo Profundo</strong> tiene fines educativos y de reflexión. No constituye diagnóstico psicológico ni psiquiátrico, ni sustituye un proceso terapéutico individual o atención médica urgente. Si tú o alguien cercano atraviesa un momento de crisis o sufrimiento agudo, acude a un profesional de la salud mental o a los servicios de emergencia de tu localidad.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="episodios.html" class="btn-primary">Explorar episodios</a>
+          <a href="apoyar.html" class="btn-secondary">Apoyar el proyecto</a>
+        </div>
+      </div>
+
+      <!-- Apartados legales enlazados desde el footer -->
+      <section id="condiciones" class="legal-section" aria-labelledby="heading-condiciones">
+        <h2 id="heading-condiciones">Condiciones de uso</h2>
+        <p>
+          Al navegar por este sitio aceptas utilizar sus contenidos audiovisuales, guías y materiales de lectura con fines personales, formativos o de divulgación no comercial, citando la fuente cuando corresponda.
+        </p>
+        <p>
+          El proyecto puede actualizar o reorganizar sus secciones, episodios y recursos de forma periódica para mejorar la calidad editorial y la experiencia de lectura.
+        </p>
+      </section>
+
+      <section id="privacidad" class="legal-section" aria-labelledby="heading-privacidad">
+        <h2 id="heading-privacidad">Política de privacidad</h2>
+        <p>
+          Respetamos tu privacidad y el carácter sensible de los temas relacionados con salud emocional y vida personal. Los datos que decidas compartir voluntariamente (por ejemplo, al suscribirte a novedades o enviar propuestas de temas) se emplean únicamente para el fin solicitado.
+        </p>
+        <p>
+          Te recomendamos no incluir información clínica confidencial, datos de terceros ni detalles sensibles en formularios abiertos o propuestas de preguntas.
+        </p>
+      </section>
+
+      <section id="cookies" class="legal-section" style="margin-bottom: 36px;" aria-labelledby="heading-cookies">
+        <h2 id="heading-cookies">Uso de cookies y almacenamiento local</h2>
+        <p>
+          Este sitio emplea almacenamiento local del navegador y recursos técnicos esenciales para recordar preferencias básicas de interfaz (como el estado de ventanas emergentes) y cargar librerías visuales como carruseles.
+        </p>
+        <p>
+          Puedes administrar o borrar los datos almacenados en tu navegador en cualquier momento desde la configuración de privacidad de tu dispositivo.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <!-- ===========================
+       FOOTER
+       =========================== -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="aj-container">
+      <div class="footer-top">
+        <a href="index.html" class="aj-logo"><span>Lo Profundo</span></a>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
+          <a href="episodios.html">Episodios</a>
+          <a href="crianza.html">Crianza</a>
+          <a href="encuentros.html">En vivo</a>
+          <a href="guias.html">Guías</a>
+          <a href="apoyar.html">Apoyar</a>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <nav class="footer-legal" aria-label="Información legal">
+          <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
+          <a href="sobre-nosotros.html#privacidad">Privacidad</a>
+          <a href="sobre-nosotros.html#cookies">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

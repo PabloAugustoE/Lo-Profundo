@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lo Profundo — Conversaciones, psicología y salud mental</title>
+  <meta
+    name="description"
+    content="Lo Profundo: conversaciones honestas, psicología clínica, regulación emocional, vínculos y bienestar mental sin rodeos."
+  />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Flickity CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css" />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/carousels.css" />
+  <link rel="stylesheet" href="css/donations.css" />
+</head>
+<body class="home">
+
+  <!-- ===========================
+       HEADER PRINCIPAL
+       =========================== -->
+  <header id="main-header" class="aj-header" role="banner">
+    <div class="header-left">
+      <button
+        type="button"
+        id="search-box-toggle"
+        class="icon-btn"
+        aria-label="Abrir buscador"
+        aria-controls="search-box-layer"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
+        <img
+          src="assets/img/brand/logo-lo-profundo.svg"
+          alt="Lo Profundo"
+          width="32"
+          height="32"
+          onerror="this.style.display='none'"
+        />
+        <span>Lo Profundo</span>
+      </a>
+
+      <nav class="aj-nav" aria-label="Navegación principal">
+        <ul class="aj-nav-list">
+          <li class="aj-nav-item">
+            <a href="episodios.html" class="aj-nav-link">Todos los episodios</a>
+          </li>
+          <li class="aj-nav-item">
+            <a href="crianza.html" class="aj-nav-link">Crianza</a>
+          </li>
+          <li class="aj-nav-item">
+            <a href="encuentros.html" class="aj-nav-link">Conversaciones en vivo</a>
+          </li>
+          <li class="aj-nav-item">
+            <a href="episodios.html?tema=jovenes" class="aj-nav-link">Jóvenes ▾</a>
+            <ul class="aj-submenu">
+              <li><a href="episodios.html?subtema=dilemas">Dilemas cotidianos</a></li>
+              <li><a href="episodios.html?subtema=adolescencia">A mi yo adolescente</a></li>
+            </ul>
+          </li>
+          <li class="aj-nav-item">
+            <a href="guias.html" class="aj-nav-link">Guías prácticas</a>
+          </li>
+          <li class="aj-nav-item">
+            <a href="sobre-nosotros.html" class="aj-nav-link">Sobre el proyecto</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <a href="#apoyo-voluntario" class="header-cta-donate">Apoyar</a>
+
+      <div class="header-social" aria-label="Redes sociales">
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YouTube</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+        <a href="https://spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify">Spotify</a>
+      </div>
+
+      <button
+        type="button"
+        id="menu-switch"
+        class="icon-btn"
+        aria-label="Abrir menú"
+        aria-controls="right-menu-wrapper"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===========================
+       BUSCADOR FULLSCREEN OVERLAY
+       =========================== -->
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+    <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
+    <div class="search-box-inner">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       MENÚ LATERAL OVERLAY
+       =========================== -->
+  <aside id="right-menu-wrapper" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
+    <button type="button" id="right-menu-close" class="overlay-close-btn" aria-label="Cerrar menú">✕</button>
+    <div class="right-menu-panel">
+      <div class="right-menu-links">
+        <a href="episodios.html">Todos los episodios</a>
+        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="encuentros.html">Conversaciones en vivo</a>
+        <a href="guias.html">Guías prácticas</a>
+        <a href="sobre-nosotros.html">Sobre el proyecto</a>
+        <a href="apoyar.html">Apoyar Lo Profundo</a>
+      </div>
+      <div style="color: var(--text-secondary); font-size: 0.9rem;">
+        <p style="margin-bottom: 10px;">Recibe reflexiones semanales sobre salud mental y bienestar emocional.</p>
+        <a href="apoyar.html#newsletter" class="btn-secondary">Ir a suscripción</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       CONTENIDO PRINCIPAL
+       =========================== -->
+  <main id="main-content" role="main">
+
+    <!-- 1. HERO FULLSCREEN CAROUSEL -->
+    <section class="component--hero-full" aria-label="Episodios destacados">
+      <div class="hero-carousel">
+
+        <!-- Slide 1 -->
+        <article class="hero-slide">
+          <div class="hero-bg-media">
+            <picture>
+              <source media="(max-width: 767px)" srcset="assets/img/hero/hero-1-mobile.jpg" />
+              <img src="assets/img/hero/hero-1-desktop.jpg" alt="Conversación sobre regulación emocional y ansiedad" />
+            </picture>
+          </div>
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="aj-container">
+            <div class="hero-content">
+              <span class="hero-tag">Nuevo episodio · Salud emocional</span>
+              <h1 class="hero-title">¿Por qué nos cuesta tanto soltar el control?</h1>
+              <div class="hero-guest">
+                <span class="hero-guest-name">Dra. Valeria Mendoza</span>
+                <span class="hero-guest-role">Psicóloga clínica · Especialista en terapia cognitivo-conductual</span>
+              </div>
+              <p class="hero-claim">
+                Exploremos cómo la hipervigilancia y la necesidad de certeza se disfrazan de responsabilidad y agotan nuestra capacidad de descanso y vínculo.
+              </p>
+              <a href="episodio-detalle.html?id=ep-01" class="btn-primary">
+                <span>▶</span>
+                <span>Ver conversación</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="hero-slide">
+          <div class="hero-bg-media">
+            <picture>
+              <source media="(max-width: 767px)" srcset="assets/img/hero/hero-2-mobile.jpg" />
+              <img src="assets/img/hero/hero-2-desktop.jpg" alt="Conversación sobre vínculos afectivos y límites sanos" />
+            </picture>
+          </div>
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="aj-container">
+            <div class="hero-content">
+              <span class="hero-tag">Vínculos y relaciones</span>
+              <h2 class="hero-title">Poner límites sin culpa ni ruptura</h2>
+              <div class="hero-guest">
+                <span class="hero-guest-name">Mateo Villalobos</span>
+                <span class="hero-guest-role">Psicoterapeuta sistémico y divulgador</span>
+              </div>
+              <p class="hero-claim">
+                Decir que no no destruye los vínculos auténticos; suele evidenciar dónde terminamos nosotros y dónde empieza el otro.
+              </p>
+              <a href="episodio-detalle.html?id=ep-02" class="btn-primary">
+                <span>▶</span>
+                <span>Ver conversación</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 2. ÚLTIMOS EPISODIOS -->
+    <section class="section-block" aria-labelledby="heading-ultimos">
+      <div class="aj-container">
+        <div class="section-header">
+          <h2 id="heading-ultimos" class="section-heading">Últimos episodios</h2>
+          <a href="episodios.html" class="btn-secondary">Ver más</a>
+        </div>
+
+        <div class="carousel-videos">
+          <div class="carousel-cell">
+            <a href="episodio-detalle.html?id=ep-101" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ep-101.jpg" alt="El cansancio emocional que no se cura durmiendo" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">48:15</span>
+              </div>
+              <h3 class="episode-title">El cansancio emocional que no se cura durmiendo</h3>
+              <p class="episode-meta">
+                Lucía Paredes
+                <span class="episode-role">Psicóloga clínica · Burnout y fatiga mental</span>
+              </p>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="episodio-detalle.html?id=ep-102" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ep-102.jpg" alt="Habitar el duelo sin prisa" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">54:40</span>
+              </div>
+              <h3 class="episode-title">Habitar el duelo cuando el mundo sigue corriendo</h3>
+              <p class="episode-meta">
+                Andrés Quiroga
+                <span class="episode-role">Tanatólogo y psicoterapeuta</span>
+              </p>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="episodio-detalle.html?id=ep-103" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ep-103.jpg" alt="Autoexigencia y síndrome del impostor" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">42:10</span>
+              </div>
+              <h3 class="episode-title">La trampa de la autoexigencia constante</h3>
+              <p class="episode-meta">
+                Camila Narváez
+                <span class="episode-role">Psicóloga · Autoestima y perfeccionismo</span>
+              </p>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="episodio-detalle.html?id=ep-104" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ep-104.jpg" alt="Soledad acompañada en la era digital" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">51:05</span>
+              </div>
+              <h3 class="episode-title">Soledad y conexión real en tiempos de pantalla</h3>
+              <p class="episode-meta">
+                Diego Santamaría
+                <span class="episode-role">Sociólogo y psicoterapeuta</span>
+              </p>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="episodio-detalle.html?id=ep-105" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ep-105.jpg" alt="Cuerpo y emoción" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">46:20</span>
+              </div>
+              <h3 class="episode-title">Cuando el cuerpo habla lo que callamos</h3>
+              <p class="episode-meta">
+                Valeria Mendoza
+                <span class="episode-role">Psicóloga clínica</span>
+              </p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LO PROFUNDO CRIANZA -->
+    <section class="section-block" aria-labelledby="heading-crianza">
+      <div class="aj-container">
+        <div class="section-header">
+          <h2 id="heading-crianza" class="section-heading">Lo Profundo Crianza</h2>
+          <a href="crianza.html" class="btn-secondary">Ver más</a>
+        </div>
+
+        <div class="carousel-videos">
+          <div class="carousel-cell">
+            <a href="crianza.html?ep=c-01" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/crianza-01.jpg" alt="Berrinches y regulación emocional infantil" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+              </div>
+              <h3 class="episode-title">Acompañar rabietas sin perder la calma</h3>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="crianza.html?ep=c-02" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/crianza-02.jpg" alt="Miedos infantiles y seguridad afectiva" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+              </div>
+              <h3 class="episode-title">Qué hacer cuando los niños tienen miedo a la oscuridad</h3>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="crianza.html?ep=c-03" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/crianza-03.jpg" alt="Escuchar a los adolescentes" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+              </div>
+              <h3 class="episode-title">Cómo hablar con adolescentes sin que cierren la puerta</h3>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="crianza.html?ep=c-04" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/crianza-04.jpg" alt="Cultivar la autonomía" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+              </div>
+              <h3 class="episode-title">Fomentar autonomía y confianza desde la infancia</h3>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="crianza.html?ep=c-05" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/crianza-05.jpg" alt="Errores en la crianza" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+              </div>
+              <h3 class="episode-title">Reparar el vínculo después de un mal día</h3>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONVERSACIONES EN VIVO -->
+    <section class="section-block" aria-labelledby="heading-encuentros">
+      <div class="aj-container">
+        <div class="section-header">
+          <h2 id="heading-encuentros" class="section-heading">Conversaciones en vivo</h2>
+          <a href="encuentros.html" class="btn-secondary">Ver más</a>
+        </div>
+
+        <div class="carousel-videos">
+          <div class="carousel-cell">
+            <a href="encuentros.html?id=ev-01" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ev-01.jpg" alt="Encuentro abierto sobre ansiedad" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">1:12:00</span>
+              </div>
+              <h3 class="episode-title">Foro abierto: entender la ansiedad más allá del síntoma</h3>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="encuentros.html?id=ev-02" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ev-02.jpg" alt="Diálogo sobre propósito y cambios vitales" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">58:30</span>
+              </div>
+              <h3 class="episode-title">Reinventarse a los 25, 35 o 50 años</h3>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="encuentros.html?id=ev-03" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ev-03.jpg" alt="Conversación sobre culpa y perdón" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">1:04:15</span>
+              </div>
+              <h3 class="episode-title">Entre la culpa constructiva y el castigo interno</h3>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="encuentros.html?id=ev-04" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ev-04.jpg" alt="Salud mental en el trabajo" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">49:50</span>
+              </div>
+              <h3 class="episode-title">Cultura laboral, presión y bienestar psicológico</h3>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="encuentros.html?id=ev-05" class="episode-card">
+              <div class="episode-thumb">
+                <img src="assets/img/episodios/ev-05.jpg" alt="Cierre de temporada en vivo" loading="lazy" />
+                <span class="episode-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14" /></svg>
+                </span>
+                <span class="episode-duration">1:18:20</span>
+              </div>
+              <h3 class="episode-title">Preguntas sin filtro del público de Lo Profundo</h3>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MÓDULO DE APORTACIÓN VOLUNTARIA (DONACIONES) -->
+    <section id="apoyo-voluntario" class="donation-section" aria-labelledby="heading-donaciones">
+      <div class="aj-container">
+        <div class="donation-box">
+          <div>
+            <p class="donation-eyebrow">Sostenibilidad independiente</p>
+            <h2 id="heading-donaciones" class="donation-title">Haz posible que Lo Profundo siga siendo libre y gratuito</h2>
+            <p class="donation-copy">
+              Cada episodio nace con rigor clínico, cuidado editorial y tiempo real de escucha. Tu aporte voluntario ayuda a producir nuevas conversaciones, guías prácticas y recursos accesibles para quienes buscan apoyo y comprensión.
+            </p>
+            <ul class="donation-perks">
+              <li>✓ Acceso abierto a todas las entrevistas, charlas y guías de salud mental.</li>
+              <li>✓ Apoyo directo a la producción audiovisual y divulgación responsable.</li>
+              <li>✓ Sin paywalls: el conocimiento psicológico sigue disponible para todos.</li>
+            </ul>
+          </div>
+
+          <div id="donation-widget" class="donation-panel">
+            <div class="frequency-toggle" role="group" aria-label="Frecuencia de aporte">
+              <button type="button" class="freq-btn is-active" data-freq="once">Aporte único</button>
+              <button type="button" class="freq-btn" data-freq="monthly">Mensual</button>
+            </div>
+
+            <div class="amount-grid" role="group" aria-label="Montos sugeridos">
+              <button type="button" class="amount-btn" data-amount="5">$5</button>
+              <button type="button" class="amount-btn is-selected" data-amount="10">$10</button>
+              <button type="button" class="amount-btn" data-amount="25">$25</button>
+              <button type="button" class="amount-btn" data-amount="50">$50</button>
+            </div>
+
+            <label class="custom-amount-wrap" for="custom-donation-amount">
+              <span>$</span>
+              <input
+                type="number"
+                id="custom-donation-amount"
+                min="1"
+                step="any"
+                placeholder="Otro monto (USD)"
+                inputmode="decimal"
+              />
+            </label>
+
+            <div id="donation-feedback" class="donation-feedback" aria-live="polite"></div>
+
+            <button type="button" id="donation-submit-btn" class="btn-primary" style="justify-content: center; width: 100%;">
+              Continuar con mi aporte
+            </button>
+
+            <p class="payment-methods-note">
+              Opciones disponibles en la siguiente pantalla: tarjeta, transferencia local o cripto/estables.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GUÍAS PARA COMPRENDERTE (EQUIVALENTE A "APRENDE A...") -->
+    <section class="section-block" aria-labelledby="heading-guias">
+      <div class="aj-container">
+        <div class="section-header">
+          <h2 id="heading-guias" class="section-heading">Guías para comprenderte…</h2>
+          <a href="guias.html" class="btn-secondary">Ver todas</a>
+        </div>
+        <p class="section-subclaim">
+          Rutas breves y estructuradas con especialistas para transformar conceptos psicológicos en herramientas cotidianas.
+        </p>
+
+        <div class="carousel-guides">
+          <div class="carousel-cell">
+            <a href="guias.html?guia=regulacion" class="guide-card">
+              <div class="guide-cover">
+                <img src="assets/img/guias/guia-regulacion.jpg" alt="Guía de regulación emocional" loading="lazy" />
+                <span class="guide-badge">8 lecciones</span>
+              </div>
+              <div class="guide-body">
+                <h3 class="guide-title">Regular la emoción sin reprimirla</h3>
+                <p class="guide-authors">Dra. Valeria Mendoza</p>
+                <p class="guide-desc">Pasos prácticos para reconocer señales físicas, pausar la impulsividad y responder con claridad.</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="guias.html?guia=limites" class="guide-card">
+              <div class="guide-cover">
+                <img src="assets/img/guias/guia-limites.jpg" alt="Guía de límites y vínculos" loading="lazy" />
+                <span class="guide-badge">6 lecciones</span>
+              </div>
+              <div class="guide-body">
+                <h3 class="guide-title">Construir límites claros en pareja y familia</h3>
+                <p class="guide-authors">Mateo Villalobos</p>
+                <p class="guide-desc">Cómo comunicar necesidades reales, sostener conversaciones difíciles y reducir el resentimiento.</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="guias.html?guia=descanso" class="guide-card">
+              <div class="guide-cover">
+                <img src="assets/img/guias/guia-descanso.jpg" alt="Guía de descanso mental y atención" loading="lazy" />
+                <span class="guide-badge">7 lecciones</span>
+              </div>
+              <div class="guide-body">
+                <h3 class="guide-title">Recuperar el descanso y la atención</h3>
+                <p class="guide-authors">Lucía Paredes</p>
+                <p class="guide-desc">Claves para frenar la saturación mental, reconectar con el ritmo propio y cuidar el sueño.</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="carousel-cell">
+            <a href="guias.html?guia=duelo" class="guide-card">
+              <div class="guide-cover">
+                <img src="assets/img/guias/guia-duelo.jpg" alt="Guía para atravesar pérdidas" loading="lazy" />
+                <span class="guide-badge">9 lecciones</span>
+              </div>
+              <div class="guide-body">
+                <h3 class="guide-title">Atravesar duelos y transiciones vitales</h3>
+                <p class="guide-authors">Andrés Quiroga</p>
+                <p class="guide-desc">Acompañamiento sereno frente a pérdidas, rupturas o cambios de etapa que alteran el rumbo.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===========================
+       FOOTER
+       =========================== -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="aj-container">
+      <div class="footer-top">
+        <a href="index.html" class="aj-logo">
+          <span>Lo Profundo</span>
+        </a>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
+          <a href="episodios.html">Episodios</a>
+          <a href="crianza.html">Crianza</a>
+          <a href="encuentros.html">En vivo</a>
+          <a href="guias.html">Guías</a>
+          <a href="apoyar.html">Apoyar</a>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <nav class="footer-legal" aria-label="Información legal">
+          <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
+          <a href="sobre-nosotros.html#privacidad">Privacidad</a>
+          <a href="sobre-nosotros.html#cookies">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===========================
+       MODAL EMERGENTE
+       =========================== -->
+  <div id="promo-modal" class="aj-modal" data-delay="8" aria-hidden="true" role="dialog" aria-label="Invitación de Lo Profundo">
+    <div class="aj-modal-dialog">
+      <button type="button" id="promo-modal-close" class="aj-modal-close" aria-label="Cerrar ventana">✕</button>
+      <p class="donation-eyebrow">Comunidad Lo Profundo</p>
+      <h2 style="font-family: var(--font-headline); font-size: 1.75rem; text-transform: uppercase; margin-bottom: 10px;">
+        Una conversación profunda cada semana
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 20px;">
+        Explora episodios sobre salud mental, relaciones y autoconocimiento, o apoya el proyecto para mantenerlo abierto y sin barreras.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href="episodios.html" class="btn-primary">Explorar episodios</a>
+        <a href="#apoyo-voluntario" class="btn-secondary" onclick="document.getElementById('promo-modal').classList.remove('is-open'); document.body.style.overflow='';">
+          Apoyar proyecto
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flickity JS -->
+  <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+
+  <!-- Scripts propios -->
+  <script src="js/main.js"></script>
+  <script src="js/carousels.js"></script>
+  <script src="js/donations.js"></script>
+</body>
+</html>
