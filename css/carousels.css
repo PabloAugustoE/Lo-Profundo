@@ -1,0 +1,77 @@
+/* Ancho de cada ítem dentro de los carruseles de episodios */
+.carousel-videos .carousel-cell {
+  width: 82%;
+  margin-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .carousel-videos .carousel-cell {
+    width: 46%;
+    margin-right: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel-videos .carousel-cell {
+    width: 24%;
+    margin-right: 22px;
+  }
+}
+
+/* Carrusel de guías prácticas */
+.carousel-guides .carousel-cell {
+  width: 84%;
+  margin-right: 18px;
+}
+
+@media (min-width: 768px) {
+  .carousel-guides .carousel-cell {
+    width: 48%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel-guides .carousel-cell {
+    width: 24%;
+  }
+}
+
+/* Flechas y dots de Flickity en tema oscuro */
+.flickity-prev-next-button {
+  width: 42px;
+  height: 42px;
+  background: rgba(15, 25, 39, 0.85);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.flickity-prev-next-button:hover {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: var(--bg-primary);
+}
+
+.flickity-prev-next-button .flickity-button-icon {
+  fill: currentColor;
+  width: 45%;
+  height: 45%;
+}
+
+.flickity-page-dots {
+  bottom: 18px;
+}
+
+.flickity-page-dots .dot {
+  width: 9px;
+  height: 9px;
+  opacity: 0.4;
+  background: var(--text-primary);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.flickity-page-dots .dot.is-selected {
+  opacity: 1;
+  background: var(--accent-blue);
+  transform: scale(1.2);
+}

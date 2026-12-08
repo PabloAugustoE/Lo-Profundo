@@ -1,0 +1,316 @@
+.aj-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ===========================
+   HEADER PRINCIPAL
+   =========================== */
+#main-header.aj-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+/* Transparente sobre el Hero en la portada antes de hacer scroll */
+body.home:not(.scrolled) #main-header.aj-header {
+  background-color: transparent;
+  border-bottom-color: transparent;
+  background-image: linear-gradient(to bottom, rgba(15, 25, 39, 0.78), rgba(15, 25, 39, 0));
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.aj-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.aj-nav-list {
+  display: none;
+  align-items: center;
+  gap: 22px;
+  margin-left: 24px;
+}
+
+@media (min-width: 1024px) {
+  .aj-nav-list {
+    display: flex;
+  }
+}
+
+.aj-nav-item {
+  position: relative;
+}
+
+.aj-nav-link {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  padding-block: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--transition-fast);
+}
+
+.aj-nav-link:hover {
+  color: var(--text-primary);
+}
+
+/* Submenú desplegable */
+.aj-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.aj-nav-item:hover .aj-submenu,
+.aj-nav-item:focus-within .aj-submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.aj-submenu a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.aj-submenu a:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* Acciones derechas y botón de apoyo */
+.header-cta-donate {
+  display: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+@media (min-width: 640px) {
+  .header-cta-donate {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.header-cta-donate:hover {
+  background-color: var(--accent-blue);
+  color: var(--bg-primary);
+}
+
+.header-social {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 1200px) {
+  .header-social {
+    display: flex;
+  }
+}
+
+.header-social a:hover {
+  color: var(--text-primary);
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===========================
+   BUSCADOR Y MENÚ OVERLAY
+   =========================== */
+#search-box-layer,
+#right-menu-wrapper {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-overlay);
+  backdrop-filter: blur(8px);
+  z-index: var(--z-overlay);
+  display: none;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+#search-box-layer.is-open,
+#right-menu-wrapper.is-open {
+  display: flex;
+  opacity: 1;
+}
+
+#search-box-layer {
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 120px;
+}
+
+.search-box-inner {
+  width: min(720px, 92vw);
+  position: relative;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid var(--accent-blue);
+  padding-bottom: 10px;
+}
+
+.search-input-wrap input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--font-headline);
+  letter-spacing: 0.02em;
+}
+
+.search-input-wrap input:focus {
+  outline: none;
+}
+
+.overlay-close-btn {
+  position: fixed;
+  top: 22px;
+  right: var(--gutter);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+#right-menu-wrapper {
+  justify-content: flex-end;
+}
+
+.right-menu-panel {
+  width: min(420px, 100vw);
+  height: 100%;
+  background-color: var(--bg-secondary);
+  border-left: 1px solid var(--border-subtle);
+  padding: 96px 32px 40px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.right-menu-links a {
+  display: block;
+  padding-block: 10px;
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.right-menu-links a:hover {
+  color: var(--accent-blue);
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+footer#main-footer {
+  background-color: #09101a;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 48px;
+  margin-top: 64px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-legal a:hover {
+  color: var(--text-primary);
+}

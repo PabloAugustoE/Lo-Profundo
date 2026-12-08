@@ -1,0 +1,391 @@
+/* ===========================
+   HERO FULLSCREEN
+   =========================== */
+section.component--hero-full {
+  position: relative;
+  width: 100%;
+  min-height: min(92vh, 860px);
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.hero-slide {
+  position: relative;
+  width: 100%;
+  min-height: min(92vh, 860px);
+  display: flex;
+  align-items: center;
+}
+
+.hero-bg-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-bg-media picture,
+.hero-bg-media img,
+.hero-bg-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to right, rgba(15, 25, 39, 0.88) 0%, rgba(15, 25, 39, 0.52) 55%, rgba(15, 25, 39, 0.25) 100%),
+    linear-gradient(to top, var(--bg-primary) 0%, rgba(15, 25, 39, 0) 28%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding-top: calc(var(--header-height) + 28px);
+  padding-bottom: 64px;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-family: var(--font-headline);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: 16px;
+}
+
+.hero-guest {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 18px;
+}
+
+.hero-guest-name {
+  font-family: var(--font-headline);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.hero-guest-role {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.hero-claim {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 26px;
+  max-width: 60ch;
+}
+
+/* ===========================
+   BOTONES Y CABECERAS DE SECCIÓN
+   =========================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: var(--font-headline);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-blue);
+  color: var(--bg-primary);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-headline);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.section-block {
+  padding-block: clamp(36px, 5vw, 64px);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.section-subclaim {
+  max-width: 72ch;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-top: -10px;
+  margin-bottom: 22px;
+}
+
+/* ===========================
+   TARJETAS DE EPISODIO (16:9)
+   =========================== */
+.episode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.episode-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.episode-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.episode-card:hover .episode-thumb img {
+  transform: scale(1.04);
+}
+
+.episode-play-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(15, 25, 39, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.episode-card:hover .episode-play-badge {
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  transform: scale(1.06);
+}
+
+.episode-play-badge svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--text-primary);
+  margin-left: 2px;
+}
+
+.episode-card:hover .episode-play-badge svg {
+  fill: var(--bg-primary);
+}
+
+.episode-duration {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(15, 25, 39, 0.88);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.episode-title {
+  font-family: var(--font-headline);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.episode-card:hover .episode-title {
+  color: var(--accent-blue);
+}
+
+.episode-meta {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.episode-role {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ===========================
+   GUÍAS PRÁCTICAS (APRENDE A)
+   =========================== */
+.guide-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.guide-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.guide-cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.guide-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guide-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(15, 25, 39, 0.9);
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  font-family: var(--font-headline);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.guide-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.guide-title {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.guide-authors {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.guide-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ===========================
+   MODAL EMERGENTE
+   =========================== */
+.aj-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background-color: rgba(5, 10, 18, 0.82);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.aj-modal.is-open {
+  display: flex;
+}
+
+.aj-modal-dialog {
+  position: relative;
+  width: min(520px, 100%);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.aj-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

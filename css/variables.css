@@ -1,0 +1,36 @@
+:root {
+  /* Paleta cromática */
+  --bg-primary: #0f1927;
+  --bg-secondary: #152235;
+  --bg-elevated: #1b2b42;
+  --bg-overlay: rgba(15, 25, 39, 0.94);
+
+  --text-primary: #ffffff;
+  --text-secondary: #c9d4e3;
+  --text-muted: #8b9bb1;
+
+  --accent-blue: #38bdf8;
+  --accent-blue-hover: #0ea5e9;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  /* Tipografías */
+  --font-headline: 'Oswald', sans-serif;
+  --font-body: 'Source Sans 3', 'Open Sans', sans-serif;
+
+  /* Tamaños y jerarquía */
+  --header-height: 76px;
+  --container-max: 1360px;
+  --gutter: clamp(16px, 3vw, 48px);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Transiciones y z-index */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.2s var(--ease-out);
+  --transition-base: 0.35s var(--ease-out);
+
+  --z-header: 100;
+  --z-overlay: 250;
+  --z-modal: 400;
+}

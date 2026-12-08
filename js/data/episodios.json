@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ep-01",
+    "title": "¿Por qué nos cuesta tanto soltar el control?",
+    "guest": "Dra. Valeria Mendoza",
+    "role": "Psicóloga clínica · Especialista en terapia cognitivo-conductual",
+    "category": "Salud emocional",
+    "topic": "ansiedad",
+    "duration": "56:20",
+    "thumb": "assets/img/episodios/ep-01.jpg",
+    "url": "episodio-detalle.html?id=ep-01"
+  },
+  {
+    "id": "ep-02",
+    "title": "Poner límites sin culpa ni ruptura",
+    "guest": "Mateo Villalobos",
+    "role": "Psicoterapeuta sistémico y divulgador",
+    "category": "Vínculos y relaciones",
+    "topic": "limites",
+    "duration": "49:10",
+    "thumb": "assets/img/episodios/ep-02.jpg",
+    "url": "episodio-detalle.html?id=ep-02"
+  },
+  {
+    "id": "ep-101",
+    "title": "El cansancio emocional que no se cura durmiendo",
+    "guest": "Lucía Paredes",
+    "role": "Psicóloga clínica · Burnout y fatiga mental",
+    "category": "Últimos episodios",
+    "topic": "descanso",
+    "duration": "48:15",
+    "thumb": "assets/img/episodios/ep-101.jpg",
+    "url": "episodio-detalle.html?id=ep-101"
+  },
+  {
+    "id": "ep-102",
+    "title": "Habitar el duelo cuando el mundo sigue corriendo",
+    "guest": "Andrés Quiroga",
+    "role": "Tanatólogo y psicoterapeuta",
+    "category": "Últimos episodios",
+    "topic": "duelo",
+    "duration": "54:40",
+    "thumb": "assets/img/episodios/ep-102.jpg",
+    "url": "episodio-detalle.html?id=ep-102"
+  },
+  {
+    "id": "ep-103",
+    "title": "La trampa de la autoexigencia constante",
+    "guest": "Camila Narváez",
+    "role": "Psicóloga · Autoestima y perfeccionismo",
+    "category": "Últimos episodios",
+    "topic": "jovenes",
+    "duration": "42:10",
+    "thumb": "assets/img/episodios/ep-103.jpg",
+    "url": "episodio-detalle.html?id=ep-103"
+  },
+  {
+    "id": "ep-104",
+    "title": "Soledad y conexión real en tiempos de pantalla",
+    "guest": "Diego Santamaría",
+    "role": "Sociólogo y psicoterapeuta",
+    "category": "Últimos episodios",
+    "topic": "jovenes",
+    "duration": "51:05",
+    "thumb": "assets/img/episodios/ep-104.jpg",
+    "url": "episodio-detalle.html?id=ep-104"
+  },
+  {
+    "id": "ep-105",
+    "title": "Cuando el cuerpo habla lo que callamos",
+    "guest": "Dra. Valeria Mendoza",
+    "role": "Psicóloga clínica",
+    "category": "Últimos episodios",
+    "topic": "regulacion",
+    "duration": "46:20",
+    "thumb": "assets/img/episodios/ep-105.jpg",
+    "url": "episodio-detalle.html?id=ep-105"
+  },
+  {
+    "id": "c-01",
+    "title": "Acompañar rabietas sin perder la calma",
+    "guest": "Equipo Lo Profundo Crianza",
+    "role": "Psicología infanto-juvenil",
+    "category": "Lo Profundo Crianza",
+    "topic": "crianza",
+    "duration": "34:15",
+    "thumb": "assets/img/episodios/crianza-01.jpg",
+    "url": "crianza.html?ep=c-01"
+  },
+  {
+    "id": "c-02",
+    "title": "Qué hacer cuando los niños tienen miedo a la oscuridad",
+    "guest": "Equipo Lo Profundo Crianza",
+    "role": "Apego y seguridad afectiva",
+    "category": "Lo Profundo Crianza",
+    "topic": "crianza",
+    "duration": "29:50",
+    "thumb": "assets/img/episodios/crianza-02.jpg",
+    "url": "crianza.html?ep=c-02"
+  },
+  {
+    "id": "c-03",
+    "title": "Cómo hablar con adolescentes sin que cierren la puerta",
+    "guest": "Camila Narváez",
+    "role": "Psicóloga · Adolescencia y familia",
+    "category": "Lo Profundo Crianza",
+    "topic": "jovenes",
+    "duration": "44:00",
+    "thumb": "assets/img/episodios/crianza-03.jpg",
+    "url": "crianza.html?ep=c-03"
+  },
+  {
+    "id": "ev-01",
+    "title": "Foro abierto: entender la ansiedad más allá del síntoma",
+    "guest": "Dra. Valeria Mendoza y Lucía Paredes",
+    "role": "Conversación en vivo con público",
+    "category": "Conversaciones en vivo",
+    "topic": "ansiedad",
+    "duration": "1:12:00",
+    "thumb": "assets/img/episodios/ev-01.jpg",
+    "url": "encuentros.html?id=ev-01"
+  },
+  {
+    "id": "ev-02",
+    "title": "Reinventarse a los 25, 35 o 50 años",
+    "guest": "Mateo Villalobos y Andrés Quiroga",
+    "role": "Conversación en vivo",
+    "category": "Conversaciones en vivo",
+    "topic": "duelo",
+    "duration": "58:30",
+    "thumb": "assets/img/episodios/ev-02.jpg",
+    "url": "encuentros.html?id=ev-02"
+  }
+]
