@@ -2,50 +2,58 @@
    MÓDULO DE APORTACIÓN VOLUNTARIA
    =========================== */
 .donation-section {
-  padding-block: clamp(32px, 5vw, 56px);
+  padding-block: clamp(28px, 5vw, 56px);
+  overflow-x: clip;
 }
 
 .donation-box {
   background: linear-gradient(135deg, rgba(21, 34, 53, 0.96) 0%, rgba(15, 25, 39, 0.98) 100%);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: clamp(22px, 4vw, 44px);
+  padding: clamp(16px, 4vw, 44px);
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
 }
 
 @media (min-width: 960px) {
   .donation-box {
-    grid-template-columns: 0.92fr 1.18fr;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
     gap: 40px;
   }
 }
 
+.donation-box > div,
+.donation-box > aside {
+  min-width: 0;
+}
+
 .donation-eyebrow {
   font-family: var(--font-headline);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-blue);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .donation-title {
   font-family: var(--font-headline);
-  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.2rem, 2.4vw, 1.85rem);
   font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 14px;
+  line-height: 1.22;
+  margin-bottom: 12px;
+  overflow-wrap: break-word;
 }
 
 .donation-copy {
   color: var(--text-secondary);
-  font-size: 0.96rem;
-  margin-bottom: 18px;
+  font-size: clamp(0.9rem, 1.15vw, 0.98rem);
+  line-height: 1.55;
+  margin-bottom: 16px;
 }
 
 .donation-perks {
@@ -53,42 +61,59 @@
   flex-direction: column;
   gap: 8px;
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
 }
 
 /* Panel interactivo */
 .donation-panel {
+  width: 100%;
+  min-width: 0;
   background-color: var(--bg-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: clamp(18px, 3vw, 26px);
+  padding: clamp(12px, 3vw, 26px);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .donate-tabs {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 
-@media (min-width: 520px) {
+@media (min-width: 420px) {
   .donate-tabs {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 680px) {
+  .donate-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .donate-tab {
-  padding: 9px 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-secondary);
   font-family: var(--font-headline);
   font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--text-secondary);
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-wrap: break-word;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
@@ -106,7 +131,8 @@
 .donate-method-panel {
   display: none;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  min-width: 0;
 }
 
 .donate-method-panel.is-active {
@@ -114,33 +140,44 @@
 }
 
 .donorbox-shell {
+  width: 100%;
+  min-width: 0;
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: clamp(6px, 2vw, 14px);
   min-height: 220px;
+  overflow: hidden;
+}
+
+.donorbox-shell dbox-widget,
+.donorbox-shell iframe {
+  max-width: 100% !important;
+  width: 100% !important;
+  display: block;
 }
 
 .donate-qr-layout {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
   align-items: center;
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 16px;
+  padding: clamp(12px, 2.5vw, 16px);
 }
 
 @media (min-width: 600px) {
   .donate-qr-layout {
-    grid-template-columns: 176px 1fr;
+    grid-template-columns: 164px minmax(0, 1fr);
+    gap: 18px;
   }
 }
 
 .donate-qr-box {
-  width: 176px;
-  height: 176px;
+  width: min(164px, 100%);
+  aspect-ratio: 1 / 1;
   margin-inline: auto;
   background-color: #ffffff;
   border-radius: var(--radius-sm);
@@ -161,12 +198,14 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .donate-data-row {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .donate-data-label {
@@ -180,25 +219,36 @@
 
 .donate-copy-box {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   background-color: var(--bg-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  font-size: 0.85rem;
+  padding: 8px 10px;
+  font-size: 0.84rem;
   color: var(--text-primary);
-  word-break: break-all;
+  min-width: 0;
+}
+
+.donate-copy-box > span:first-child {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .donate-copy-box.is-mono {
   font-family: monospace;
+  font-size: 0.8rem;
 }
 
 .donate-copy-btn {
+  margin-left: auto;
   flex-shrink: 0;
-  padding: 4px 10px;
+  min-height: 36px;
+  padding: 6px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-secondary);
@@ -216,12 +266,15 @@
 
 .donation-feedback {
   min-height: 20px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--accent-blue);
+  overflow-wrap: break-word;
 }
 
 .payment-methods-note {
   font-size: 0.78rem;
+  line-height: 1.45;
   color: var(--text-muted);
   text-align: center;
+  overflow-wrap: break-word;
 }
