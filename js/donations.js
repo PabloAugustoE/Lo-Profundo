@@ -2,66 +2,58 @@ document.addEventListener('DOMContentLoaded', () => {
   const widget = document.getElementById('donation-widget');
   if (!widget) return;
 
-  const freqButtons = widget.querySelectorAll('.freq-btn');
-  const amountButtons = widget.querySelectorAll('.amount-btn');
-  const customInput = widget.querySelector('#custom-donation-amount');
-  const submitBtn = widget.querySelector('#donation-submit-btn');
-  const feedbackEl = widget.querySelector('#donation-feedback');
+  const tabs = widget.querySelectorAll('.donate-tab');
+  const panels = widget.querySelectorAll('.donate-method-panel');
+  const feedbackEl = document.getElementById('donation-feedback');
+  const copyButtons = widget.querySelectorAll('[data-copy-target]');
 
-  let frequency = 'once'; // 'once' | 'monthly'
-  let selectedAmount = 10;
+  const activateMethod = (method) => {
+    tabs.forEach((tab) => {
+      const isMatch = tab.dataset.donateTab === method;
+      tab.classList.toggle('is-active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
 
-  const updateFeedback = () => {
-    if (!feedbackEl) return;
-    const labelFreq = frequency === 'monthly' ? 'al mes' : 'de aporte único';
-    feedbackEl.textContent = selectedAmount > 0
-      ? `Seleccionado: $${selectedAmount} USD ${labelFreq}`
-      : 'Ingresa o selecciona un monto válido para continuar.';
+    panels.forEach((panel) => {
+      panel.classList.toggle('is-active', panel.dataset.donatePanel === method);
+    });
+
+    if (feedbackEl) {
+      feedbackEl.textContent = '';
+    }
   };
 
-  // Alternar frecuencia (Único / Mensual)
-  freqButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      freqButtons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      frequency = btn.dataset.freq || 'once';
-      updateFeedback();
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const method = tab.dataset.donateTab;
+      if (method) activateMethod(method);
     });
   });
 
-  // Seleccionar monto predefinido
-  amountButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      amountButtons.forEach((b) => b.classList.remove('is-selected'));
-      btn.classList.add('is-selected');
-      selectedAmount = Number(btn.dataset.amount || 0);
-      if (customInput) customInput.value = '';
-      updateFeedback();
-    });
-  });
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.dataset.copyTarget;
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (!targetEl) return;
 
-  // Monto personalizado
-  customInput?.addEventListener('input', () => {
-    const val = parseFloat(customInput.value);
-    amountButtons.forEach((b) => b.classList.remove('is-selected'));
-    selectedAmount = Number.isFinite(val) && val > 0 ? val : 0;
-    updateFeedback();
-  });
+      const textToCopy = targetEl.textContent.trim();
+      const label = btn.dataset.copyLabel || 'Dato';
 
-  // Acción al enviar (puedes conectar aquí tu checkout de Stripe, PayPal, LemonSqueezy o página apoyar.html)
-  submitBtn?.addEventListener('click', () => {
-    if (!selectedAmount || selectedAmount <= 0) {
-      if (feedbackEl) {
-        feedbackEl.textContent = 'Por favor elige o escribe un monto mayor a $0.';
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        const originalText = btn.textContent;
+        btn.textContent = 'Copiado';
+        if (feedbackEl) {
+          feedbackEl.textContent = `${label} copiado al portapapeles.`;
+        }
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 1800);
+      } catch {
+        if (feedbackEl) {
+          feedbackEl.textContent = `No se pudo copiar automáticamente; selecciona ${label.toLowerCase()} manualmente.`;
+        }
       }
-      customInput?.focus();
-      return;
-    }
-
-    // Ejemplo de redirección con parámetros a apoyar.html o pasarela externa:
-    const targetUrl = `apoyar.html?amount=${encodeURIComponent(selectedAmount)}&freq=${encodeURIComponent(frequency)}`;
-    window.location.href = targetUrl;
+    });
   });
-
-  updateFeedback();
 });

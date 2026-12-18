@@ -39,63 +39,9 @@
 
     @media (min-width: 960px) {
       .support-grid {
-        grid-template-columns: 1.15fr 1fr;
-        gap: 48px;
+        grid-template-columns: 0.95fr 1.15fr;
+        gap: 44px;
       }
-    }
-
-    .method-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .method-tab {
-      padding: 10px 8px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-secondary);
-      font-family: var(--font-headline);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
-    }
-
-    .method-tab.is-active {
-      border-color: var(--accent-blue);
-      background-color: rgba(56, 189, 248, 0.16);
-      color: var(--accent-blue);
-    }
-
-    .method-detail {
-      display: none;
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .method-detail.is-active {
-      display: block;
-    }
-
-    .copy-field {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background-color: var(--bg-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      margin-top: 8px;
-      font-family: monospace;
-      font-size: 0.85rem;
-      color: var(--text-primary);
-      word-break: break-all;
     }
 
     .transparency-cards {
@@ -187,7 +133,7 @@
     </div>
 
     <div class="header-right">
-      <a href="#checkout-panel" class="header-cta-donate">Aportar</a>
+      <a href="#donation-widget" class="header-cta-donate">Aportar</a>
       <button
         type="button"
         id="menu-switch"
@@ -278,83 +224,153 @@
         </div>
       </div>
 
-      <div id="checkout-panel" class="donation-panel">
-        <div class="frequency-toggle" role="group" aria-label="Frecuencia de aporte">
-          <button type="button" class="freq-btn is-active" data-freq="once">Aporte único</button>
-          <button type="button" class="freq-btn" data-freq="monthly">Mensual</button>
+      <div id="donation-widget" class="donation-panel">
+        <div class="donate-tabs" role="tablist" aria-label="Métodos de aporte">
+          <button type="button" class="donate-tab is-active" role="tab" aria-selected="true" data-donate-tab="donorbox">
+            Tarjeta / Donorbox
+          </button>
+          <button type="button" class="donate-tab" role="tab" aria-selected="false" data-donate-tab="trc20">
+            USDT (TRC20)
+          </button>
+          <button type="button" class="donate-tab" role="tab" aria-selected="false" data-donate-tab="binance">
+            Binance Pay
+          </button>
+          <button type="button" class="donate-tab" role="tab" aria-selected="false" data-donate-tab="deuna">
+            Cooperativa JEP / Deuna
+          </button>
         </div>
 
-        <div class="amount-grid" role="group" aria-label="Montos sugeridos">
-          <button type="button" class="amount-btn" data-amount="5">$5</button>
-          <button type="button" class="amount-btn is-selected" data-amount="10">$10</button>
-          <button type="button" class="amount-btn" data-amount="25">$25</button>
-          <button type="button" class="amount-btn" data-amount="50">$50</button>
-        </div>
-
-        <label class="custom-amount-wrap" for="support-custom-amount">
-          <span>$</span>
-          <input
-            type="number"
-            id="support-custom-amount"
-            min="1"
-            step="any"
-            placeholder="Otro monto (USD)"
-            inputmode="decimal"
-          />
-        </label>
-
-        <div>
-          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600;">
-            Elige tu medio de aporte
-          </p>
-          <div class="method-tabs" role="tablist">
-            <button type="button" class="method-tab is-active" data-method="card">Tarjeta / PayPal</button>
-            <button type="button" class="method-tab" data-method="bank">Transferencia</button>
-            <button type="button" class="method-tab" data-method="crypto">USDT / USDC</button>
+        <!-- Pestaña 1: Donorbox -->
+        <div class="donate-method-panel is-active" data-donate-panel="donorbox">
+          <div class="donorbox-shell">
+            <script type="module" src="https://donorbox.org/widgets.js" async></script>
+            <dbox-widget campaign="umaano" type="donation_form" enable-auto-scroll="true"></dbox-widget>
           </div>
         </div>
 
-        <div class="method-detail is-active" data-method-panel="card">
-          <p>Serás redirigido a la pasarela segura para completar tu contribución con tarjeta internacional o cuenta PayPal.</p>
-          <a
-            id="external-checkout-link"
-            href="https://www.paypal.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-primary"
-            style="justify-content: center; width: 100%; margin-top: 14px;"
-          >
-            Completar aporte de $10 USD
-          </a>
-        </div>
-
-        <div class="method-detail" data-method-panel="bank">
-          <p>Puedes realizar una transferencia directa (Ecuador / red interbancaria):</p>
-          <div class="copy-field">
-            <span id="bank-account-text">Banco Pichincha · Ahorros · 2200000000</span>
-            <button type="button" class="btn-secondary" data-copy-target="bank-account-text" style="padding: 4px 10px; font-size: 0.75rem;">
-              Copiar
-            </button>
+        <!-- Pestaña 2: USDT Tron TRC20 -->
+        <div class="donate-method-panel" data-donate-panel="trc20">
+          <div class="donate-qr-layout">
+            <div class="donate-qr-box">
+              <img
+                src="assets/img/donate/qr-trc20.png"
+                alt="Código QR billetera USDT red Tron TRC20"
+                loading="lazy"
+              />
+            </div>
+            <div class="donate-data-list">
+              <div class="donate-data-row">
+                <span class="donate-data-label">Red</span>
+                <div class="donate-copy-box">
+                  <span>Tron TRX (TRC20) · USDT</span>
+                </div>
+              </div>
+              <div class="donate-data-row">
+                <span class="donate-data-label">Dirección de billetera (TRC20)</span>
+                <div class="donate-copy-box is-mono">
+                  <span id="support-trc20-address">TWRAUSD4b2PxrUef59mqe4ixtv53qiJcW8</span>
+                  <button
+                    type="button"
+                    class="donate-copy-btn"
+                    data-copy-target="support-trc20-address"
+                    data-copy-label="Dirección TRC20"
+                  >
+                    Copiar
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
-            Titular: Proyecto umaano · Concepto: Aporte voluntario.
+          <p class="payment-methods-note">
+            Envía únicamente USDT por la red Tron (TRC20) para evitar pérdida de fondos.
           </p>
         </div>
 
-        <div class="method-detail" data-method-panel="crypto">
-          <p>Envía <strong>USDT</strong> o <strong>USDC</strong> (Red Arbitrum / Polygon / TRC20):</p>
-          <div class="copy-field">
-            <span id="wallet-address-text">0x000000000000000000000000000000000000umaano</span>
-            <button type="button" class="btn-secondary" data-copy-target="wallet-address-text" style="padding: 4px 10px; font-size: 0.75rem;">
-              Copiar
-            </button>
+        <!-- Pestaña 3: Binance Pay -->
+        <div class="donate-method-panel" data-donate-panel="binance">
+          <div class="donate-qr-layout">
+            <div class="donate-qr-box">
+              <img
+                src="assets/img/donate/qr-binancepay.png"
+                alt="Código QR Binance Pay"
+                loading="lazy"
+              />
+            </div>
+            <div class="donate-data-list">
+              <div class="donate-data-row">
+                <span class="donate-data-label">UID de Binance</span>
+                <div class="donate-copy-box is-mono">
+                  <span id="support-binance-uid">191141085</span>
+                  <button
+                    type="button"
+                    class="donate-copy-btn"
+                    data-copy-target="support-binance-uid"
+                    data-copy-label="UID Binance"
+                  >
+                    Copiar
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
-            Verifica siempre la red antes de confirmar el envío.
+          <p class="payment-methods-note">
+            Escanea el código QR desde Binance App o envía directamente al UID 191141085.
           </p>
         </div>
 
-        <div id="support-status" class="donation-feedback" aria-live="polite"></div>
+        <!-- Pestaña 4: Cooperativa JEP / Deuna -->
+        <div class="donate-method-panel" data-donate-panel="deuna">
+          <div class="donate-qr-layout">
+            <div class="donate-qr-box">
+              <img
+                src="assets/img/donate/qr-deuna.png"
+                alt="Código QR Deuna y Cooperativa JEP"
+                loading="lazy"
+              />
+            </div>
+            <div class="donate-data-list">
+              <div class="donate-data-row">
+                <span class="donate-data-label">Titular</span>
+                <div class="donate-copy-box">
+                  <span id="support-jep-name">Espinoza Espinoza Pablo Augusto</span>
+                  <button
+                    type="button"
+                    class="donate-copy-btn"
+                    data-copy-target="support-jep-name"
+                    data-copy-label="Nombre del titular"
+                  >
+                    Copiar
+                  </button>
+                </div>
+              </div>
+              <div class="donate-data-row">
+                <span class="donate-data-label">Institución y tipo de cuenta</span>
+                <div class="donate-copy-box">
+                  <span>Cooperativa JEP · AHORROSJEP</span>
+                </div>
+              </div>
+              <div class="donate-data-row">
+                <span class="donate-data-label">Número de cuenta</span>
+                <div class="donate-copy-box is-mono">
+                  <span id="support-jep-account">406133635307</span>
+                  <button
+                    type="button"
+                    class="donate-copy-btn"
+                    data-copy-target="support-jep-account"
+                    data-copy-label="Número de cuenta"
+                  >
+                    Copiar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="payment-methods-note">
+            Escanea el código QR de Deuna o realiza transferencia directa a Cooperativa JEP.
+          </p>
+        </div>
+
+        <div id="donation-feedback" class="donation-feedback" aria-live="polite"></div>
       </div>
     </section>
 
@@ -404,97 +420,9 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/donations.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      const initialAmount = parseFloat(params.get('amount'));
-      const initialFreq = params.get('freq');
-
-      const freqBtns = document.querySelectorAll('.freq-btn');
-      const amountBtns = document.querySelectorAll('.amount-btn');
-      const customInput = document.getElementById('support-custom-amount');
-      const checkoutLink = document.getElementById('external-checkout-link');
-      const statusEl = document.getElementById('support-status');
-
-      let state = {
-        amount: Number.isFinite(initialAmount) && initialAmount > 0 ? initialAmount : 10,
-        freq: initialFreq === 'monthly' ? 'monthly' : 'once'
-      };
-
-      const syncUI = () => {
-        freqBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.freq === state.freq));
-
-        let matchedPreset = false;
-        amountBtns.forEach((b) => {
-          const isMatch = Number(b.dataset.amount) === state.amount;
-          b.classList.toggle('is-selected', isMatch);
-          if (isMatch) matchedPreset = true;
-        });
-
-        if (!matchedPreset && customInput && state.amount > 0) {
-          customInput.value = state.amount;
-        }
-
-        const freqLabel = state.freq === 'monthly' ? '/ mes' : '(único)';
-        if (checkoutLink) {
-          checkoutLink.textContent = state.amount > 0
-            ? `Completar aporte de $${state.amount} USD ${freqLabel}`
-            : 'Selecciona un monto válido';
-        }
-        if (statusEl) {
-          statusEl.textContent = state.amount > 0
-            ? `Resumen listo: $${state.amount} USD ${freqLabel}.`
-            : 'Ingresa un monto mayor a $0.';
-        }
-      };
-
-      freqBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.freq = btn.dataset.freq || 'once';
-          syncUI();
-        });
-      });
-
-      amountBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.amount = Number(btn.dataset.amount || 10);
-          if (customInput) customInput.value = '';
-          syncUI();
-        });
-      });
-
-      customInput?.addEventListener('input', () => {
-        const val = parseFloat(customInput.value);
-        state.amount = Number.isFinite(val) && val > 0 ? val : 0;
-        syncUI();
-      });
-
-      const methodTabs = document.querySelectorAll('.method-tab');
-      const methodPanels = document.querySelectorAll('.method-detail');
-
-      methodTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const target = tab.dataset.method;
-          methodTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
-          methodPanels.forEach((p) => p.classList.toggle('is-active', p.dataset.methodPanel === target));
-        });
-      });
-
-      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const el = document.getElementById(btn.dataset.copyTarget);
-          if (!el) return;
-          try {
-            await navigator.clipboard.writeText(el.textContent.trim());
-            const prev = btn.textContent;
-            btn.textContent = 'Copiado';
-            setTimeout(() => (btn.textContent = prev), 1800);
-          } catch {
-            statusEl.textContent = 'No se pudo copiar automáticamente; selecciona el texto manualmente.';
-          }
-        });
-      });
-
       const nlForm = document.getElementById('newsletter-form');
       const nlEmail = document.getElementById('newsletter-email');
       const nlFeedback = document.getElementById('newsletter-feedback');
@@ -505,8 +433,6 @@
         nlFeedback.textContent = `¡Gracias! Hemos registrado ${nlEmail.value} para los próximos apuntes de umaano.com.`;
         nlEmail.value = '';
       });
-
-      syncUI();
     });
   </script>
 </body>

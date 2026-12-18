@@ -582,7 +582,7 @@
             <p class="donation-eyebrow">Sostenibilidad independiente</p>
             <h2 id="heading-donaciones" class="donation-title">Haz posible que umaano siga siendo libre y gratuito</h2>
             <p class="donation-copy">
-              Cada episodio nace con rigor clínico, cuidado editorial y tiempo real de escucha. Tu aporte voluntario ayuda a producir nuevas conversaciones, guías prácticas y recursos accesibles para quienes buscan apoyo y comprensión.
+              Cada episodio nace con rigor clínico, cuidado editorial y tiempo real de escucha. Tu aporte voluntario ayuda a producir nuevas conversaciones, guías prácticas y recursos accesibles en <strong>umaano.com</strong>.
             </p>
             <ul class="donation-perks">
               <li>✓ Acceso abierto a todas las entrevistas, charlas y guías de salud mental.</li>
@@ -592,39 +592,152 @@
           </div>
 
           <div id="donation-widget" class="donation-panel">
-            <div class="frequency-toggle" role="group" aria-label="Frecuencia de aporte">
-              <button type="button" class="freq-btn is-active" data-freq="once">Aporte único</button>
-              <button type="button" class="freq-btn" data-freq="monthly">Mensual</button>
+            <div class="donate-tabs" role="tablist" aria-label="Métodos de aporte">
+              <button type="button" class="donate-tab is-active" role="tab" aria-selected="true" data-donate-tab="donorbox">
+                Tarjeta / Donorbox
+              </button>
+              <button type="button" class="donate-tab" role="tab" aria-selected="false" data-donate-tab="trc20">
+                USDT (TRC20)
+              </button>
+              <button type="button" class="donate-tab" role="tab" aria-selected="false" data-donate-tab="binance">
+                Binance Pay
+              </button>
+              <button type="button" class="donate-tab" role="tab" aria-selected="false" data-donate-tab="deuna">
+                Cooperativa JEP / Deuna
+              </button>
             </div>
 
-            <div class="amount-grid" role="group" aria-label="Montos sugeridos">
-              <button type="button" class="amount-btn" data-amount="5">$5</button>
-              <button type="button" class="amount-btn is-selected" data-amount="10">$10</button>
-              <button type="button" class="amount-btn" data-amount="25">$25</button>
-              <button type="button" class="amount-btn" data-amount="50">$50</button>
+            <!-- Pestaña 1: Donorbox -->
+            <div class="donate-method-panel is-active" data-donate-panel="donorbox">
+              <div class="donorbox-shell">
+                <script type="module" src="https://donorbox.org/widgets.js" async></script>
+                <dbox-widget campaign="umaano" type="donation_form" enable-auto-scroll="true"></dbox-widget>
+              </div>
             </div>
 
-            <label class="custom-amount-wrap" for="custom-donation-amount">
-              <span>$</span>
-              <input
-                type="number"
-                id="custom-donation-amount"
-                min="1"
-                step="any"
-                placeholder="Otro monto (USD)"
-                inputmode="decimal"
-              />
-            </label>
+            <!-- Pestaña 2: USDT Tron TRC20 -->
+            <div class="donate-method-panel" data-donate-panel="trc20">
+              <div class="donate-qr-layout">
+                <div class="donate-qr-box">
+                  <img
+                    src="assets/img/donate/qr-trc20.png"
+                    alt="Código QR billetera USDT red Tron TRC20"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="donate-data-list">
+                  <div class="donate-data-row">
+                    <span class="donate-data-label">Red</span>
+                    <div class="donate-copy-box">
+                      <span>Tron TRX (TRC20) · USDT</span>
+                    </div>
+                  </div>
+                  <div class="donate-data-row">
+                    <span class="donate-data-label">Dirección de billetera (TRC20)</span>
+                    <div class="donate-copy-box is-mono">
+                      <span id="home-trc20-address">TWRAUSD4b2PxrUef59mqe4ixtv53qiJcW8</span>
+                      <button
+                        type="button"
+                        class="donate-copy-btn"
+                        data-copy-target="home-trc20-address"
+                        data-copy-label="Dirección TRC20"
+                      >
+                        Copiar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="payment-methods-note">
+                Envía únicamente USDT por la red Tron (TRC20) para evitar pérdida de fondos.
+              </p>
+            </div>
+
+            <!-- Pestaña 3: Binance Pay -->
+            <div class="donate-method-panel" data-donate-panel="binance">
+              <div class="donate-qr-layout">
+                <div class="donate-qr-box">
+                  <img
+                    src="assets/img/donate/qr-binancepay.png"
+                    alt="Código QR Binance Pay"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="donate-data-list">
+                  <div class="donate-data-row">
+                    <span class="donate-data-label">UID de Binance</span>
+                    <div class="donate-copy-box is-mono">
+                      <span id="home-binance-uid">191141085</span>
+                      <button
+                        type="button"
+                        class="donate-copy-btn"
+                        data-copy-target="home-binance-uid"
+                        data-copy-label="UID Binance"
+                      >
+                        Copiar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="payment-methods-note">
+                Escanea el código QR desde Binance App o envía directamente al UID 191141085.
+              </p>
+            </div>
+
+            <!-- Pestaña 4: Cooperativa JEP / Deuna -->
+            <div class="donate-method-panel" data-donate-panel="deuna">
+              <div class="donate-qr-layout">
+                <div class="donate-qr-box">
+                  <img
+                    src="assets/img/donate/qr-deuna.png"
+                    alt="Código QR Deuna y Cooperativa JEP"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="donate-data-list">
+                  <div class="donate-data-row">
+                    <span class="donate-data-label">Titular</span>
+                    <div class="donate-copy-box">
+                      <span id="home-jep-name">Espinoza Espinoza Pablo Augusto</span>
+                      <button
+                        type="button"
+                        class="donate-copy-btn"
+                        data-copy-target="home-jep-name"
+                        data-copy-label="Nombre del titular"
+                      >
+                        Copiar
+                      </button>
+                    </div>
+                  </div>
+                  <div class="donate-data-row">
+                    <span class="donate-data-label">Institución y tipo de cuenta</span>
+                    <div class="donate-copy-box">
+                      <span>Cooperativa JEP · AHORROSJEP</span>
+                    </div>
+                  </div>
+                  <div class="donate-data-row">
+                    <span class="donate-data-label">Número de cuenta</span>
+                    <div class="donate-copy-box is-mono">
+                      <span id="home-jep-account">406133635307</span>
+                      <button
+                        type="button"
+                        class="donate-copy-btn"
+                        data-copy-target="home-jep-account"
+                        data-copy-label="Número de cuenta"
+                      >
+                        Copiar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="payment-methods-note">
+                Escanea el código QR de Deuna o realiza transferencia directa a Cooperativa JEP.
+              </p>
+            </div>
 
             <div id="donation-feedback" class="donation-feedback" aria-live="polite"></div>
-
-            <button type="button" id="donation-submit-btn" class="btn-primary" style="justify-content: center; width: 100%;">
-              Continuar con mi aporte
-            </button>
-
-            <p class="payment-methods-note">
-              Opciones disponibles en la siguiente pantalla: tarjeta, transferencia local o cripto/estables.
-            </p>
           </div>
         </div>
       </div>
