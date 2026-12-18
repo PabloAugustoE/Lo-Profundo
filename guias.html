@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guías para comprenderte — Lo Profundo</title>
+  <title>Guías para comprenderte — umaano.com</title>
   <meta
     name="description"
-    content="Guías prácticas de Lo Profundo: rutas estructuradas con especialistas sobre regulación emocional, límites, descanso y duelo."
+    content="Guías prácticas de umaano: rutas estructuradas con especialistas sobre regulación emocional, límites, descanso y duelo."
   />
 
   <!-- Tipografías -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -25,15 +25,16 @@
 
   <style>
     .guides-hero {
-      padding-block: clamp(40px, 6vw, 72px) 32px;
+      padding-block: clamp(32px, 5vw, 56px) 28px;
       border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
     }
 
     .guides-catalog-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
-      padding-block: 36px 24px;
+      padding-block: 32px 24px;
     }
 
     @media (min-width: 640px) {
@@ -63,7 +64,7 @@
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: clamp(24px, 4vw, 44px);
+      padding: clamp(24px, 4vw, 40px);
       margin-bottom: 48px;
       display: grid;
       grid-template-columns: 1fr;
@@ -133,15 +134,8 @@
         </svg>
       </button>
 
-      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
-        <img
-          src="assets/img/brand/logo-lo-profundo.svg"
-          alt="Lo Profundo"
-          width="32"
-          height="32"
-          onerror="this.style.display='none'"
-        />
-        <span>Lo Profundo</span>
+      <a href="index.html" class="aj-logo" aria-label="umaano Inicio">
+        <span>umaano</span>
       </a>
 
       <nav class="aj-nav" aria-label="Navegación principal">
@@ -150,7 +144,7 @@
           <li class="aj-nav-item"><a href="crianza.html" class="aj-nav-link">Crianza</a></li>
           <li class="aj-nav-item"><a href="encuentros.html" class="aj-nav-link">Conversaciones en vivo</a></li>
           <li class="aj-nav-item"><a href="guias.html" class="aj-nav-link" style="color: var(--accent-blue);">Guías prácticas</a></li>
-          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link">Sobre el proyecto</a></li>
+          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link">Sobre umaano</a></li>
         </ul>
       </nav>
     </div>
@@ -177,14 +171,14 @@
   <!-- ===========================
        BUSCADOR Y MENÚ OVERLAY
        =========================== -->
-  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en umaano">
     <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
     <div class="search-box-inner">
       <div class="search-input-wrap">
         <input
           type="search"
           id="search-input"
-          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          placeholder="Buscar por tema, hábito, emoción o invitado..."
           autocomplete="off"
         />
       </div>
@@ -198,11 +192,11 @@
       <div class="right-menu-links">
         <a href="index.html">Inicio</a>
         <a href="episodios.html">Todos los episodios</a>
-        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="crianza.html">umaano Crianza</a>
         <a href="encuentros.html">Conversaciones en vivo</a>
         <a href="guias.html">Guías prácticas</a>
-        <a href="sobre-nosotros.html">Sobre el proyecto</a>
-        <a href="apoyar.html">Apoyar Lo Profundo</a>
+        <a href="sobre-nosotros.html">Sobre umaano</a>
+        <a href="apoyar.html">Apoyar umaano</a>
       </div>
     </div>
   </aside>
@@ -213,7 +207,6 @@
   <main id="main-content" role="main">
     <section class="guides-hero">
       <div class="aj-container">
-        <span class="hero-tag">Rutas psicoeducativas</span>
         <h1 class="hero-title" style="margin-bottom: 10px;">Guías para comprenderte…</h1>
         <p class="hero-claim" style="margin-bottom: 0;">
           Selecciona una ruta para revisar su estructura de lecciones, el enfoque del especialista y una pregunta de trabajo personal.
@@ -222,11 +215,14 @@
     </section>
 
     <section class="aj-container">
-      <!-- Tarjetas de selección de guía -->
       <div class="guides-catalog-grid" role="group" aria-label="Seleccionar guía práctica">
         <button type="button" class="guide-card guide-card-btn is-active-guide" data-guide="regulacion">
           <div class="guide-cover">
-            <img src="assets/img/guias/guia-regulacion.jpg" alt="Guía de regulación emocional" loading="lazy" />
+            <img
+              src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80"
+              alt="Regular la emoción sin reprimirla"
+              loading="lazy"
+            />
             <span class="guide-badge">8 lecciones</span>
           </div>
           <div class="guide-body">
@@ -238,7 +234,11 @@
 
         <button type="button" class="guide-card guide-card-btn" data-guide="limites">
           <div class="guide-cover">
-            <img src="assets/img/guias/guia-limites.jpg" alt="Guía de límites y vínculos" loading="lazy" />
+            <img
+              src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80"
+              alt="Construir límites claros en pareja y familia"
+              loading="lazy"
+            />
             <span class="guide-badge">6 lecciones</span>
           </div>
           <div class="guide-body">
@@ -250,7 +250,11 @@
 
         <button type="button" class="guide-card guide-card-btn" data-guide="descanso">
           <div class="guide-cover">
-            <img src="assets/img/guias/guia-descanso.jpg" alt="Guía de descanso mental y atención" loading="lazy" />
+            <img
+              src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=900&q=80"
+              alt="Recuperar el descanso y la atención"
+              loading="lazy"
+            />
             <span class="guide-badge">7 lecciones</span>
           </div>
           <div class="guide-body">
@@ -262,7 +266,11 @@
 
         <button type="button" class="guide-card guide-card-btn" data-guide="duelo">
           <div class="guide-cover">
-            <img src="assets/img/guias/guia-duelo.jpg" alt="Guía para atravesar pérdidas" loading="lazy" />
+            <img
+              src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=80"
+              alt="Atravesar duelos y transiciones vitales"
+              loading="lazy"
+            />
             <span class="guide-badge">9 lecciones</span>
           </div>
           <div class="guide-body">
@@ -273,14 +281,13 @@
         </button>
       </div>
 
-      <!-- Visor detallado de la guía seleccionada -->
       <article id="guide-reader" class="guide-reader" aria-live="polite">
         <div>
-          <span id="reader-badge" class="hero-tag">Guía práctica · 8 lecciones</span>
-          <h2 id="reader-title" class="section-heading" style="font-size: clamp(1.5rem, 2.8vw, 2.2rem); margin-bottom: 8px;">
+          <span class="episode-guest-highlight" id="reader-badge">Guía práctica · 8 lecciones</span>
+          <h2 id="reader-title" class="section-heading" style="font-size: 1.5rem; margin-top: 6px; margin-bottom: 8px;">
             Regular la emoción sin reprimirla
           </h2>
-          <p id="reader-author" class="guide-authors" style="font-size: 0.95rem; margin-bottom: 14px;">
+          <p id="reader-author" class="guide-authors" style="font-size: 0.92rem; margin-bottom: 14px;">
             A cargo de Dra. Valeria Mendoza
           </p>
           <p id="reader-overview" style="color: var(--text-secondary); margin-bottom: 18px;">
@@ -288,15 +295,15 @@
           </p>
 
           <div class="reflection-box">
-            <p class="donation-eyebrow" style="margin-bottom: 4px;">Ejercicio de reflexión</p>
+            <p style="font-weight: 700; color: var(--accent-blue); font-size: 0.85rem; margin-bottom: 4px;">Ejercicio de reflexión</p>
             <p id="reader-prompt" style="color: var(--text-primary); font-size: 0.95rem;">
               ¿Qué emoción suele aparecer justo antes de que actúes por impulso o te desconectes? ¿En qué parte del cuerpo la notas primero?
             </p>
           </div>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; align-items: center;">
             <a href="episodios.html" class="btn-primary">Ver episodios relacionados</a>
-            <a href="apoyar.html" class="btn-secondary">Apoyar guías gratuitas</a>
+            <a href="apoyar.html" class="section-more-link">Apoyar guías gratuitas</a>
           </div>
         </div>
 
@@ -317,19 +324,19 @@
   <footer id="main-footer" role="contentinfo">
     <div class="aj-container">
       <div class="footer-top">
-        <a href="index.html" class="aj-logo"><span>Lo Profundo</span></a>
+        <a href="index.html" class="aj-logo"><span>umaano</span></a>
         <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
           <a href="episodios.html">Episodios</a>
           <a href="crianza.html">Crianza</a>
           <a href="encuentros.html">En vivo</a>
           <a href="guias.html">Guías</a>
           <a href="apoyar.html">Apoyar</a>
-          <a href="sobre-nosotros.html">Sobre nosotros</a>
+          <a href="sobre-nosotros.html">Sobre umaano</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <p>© 2026 — umaano.com · Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
         <nav class="footer-legal" aria-label="Información legal">
           <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
           <a href="sobre-nosotros.html#privacidad">Privacidad</a>

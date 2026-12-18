@@ -1,10 +1,10 @@
 /* ===========================
-   HERO FULLSCREEN
+   HERO CENTRADO (ESTILO IMAGEN 1)
    =========================== */
 section.component--hero-full {
   position: relative;
   width: 100%;
-  min-height: min(92vh, 860px);
+  min-height: min(84vh, 720px);
   overflow: hidden;
   background-color: var(--bg-primary);
 }
@@ -12,9 +12,10 @@ section.component--hero-full {
 .hero-slide {
   position: relative;
   width: 100%;
-  min-height: min(92vh, 860px);
+  min-height: min(84vh, 720px);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 .hero-bg-media {
@@ -25,13 +26,12 @@ section.component--hero-full {
   z-index: 0;
 }
 
-.hero-bg-media picture,
 .hero-bg-media img,
 .hero-bg-media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 20%;
 }
 
 .hero-scrim {
@@ -39,84 +39,86 @@ section.component--hero-full {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(to right, rgba(15, 25, 39, 0.88) 0%, rgba(15, 25, 39, 0.52) 55%, rgba(15, 25, 39, 0.25) 100%),
-    linear-gradient(to top, var(--bg-primary) 0%, rgba(15, 25, 39, 0) 28%);
+    linear-gradient(
+      to top,
+      #09111d 0%,
+      rgba(15, 25, 39, 0.88) 38%,
+      rgba(15, 25, 39, 0.34) 72%,
+      rgba(15, 25, 39, 0.16) 100%
+    );
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 720px;
-  padding-top: calc(var(--header-height) + 28px);
-  padding-bottom: 64px;
-}
-
-.hero-tag {
-  display: inline-block;
-  font-family: var(--font-headline);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-blue);
-  margin-bottom: 10px;
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+  padding-top: calc(var(--header-height) + 48px);
+  padding-bottom: clamp(44px, 6vw, 72px);
 }
 
 .hero-title {
-  font-family: var(--font-headline);
-  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-family: var(--font-hero-serif);
+  font-size: clamp(1.85rem, 4vw, 3.05rem);
   font-weight: 700;
-  line-height: 1.04;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  margin-bottom: 16px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 10px;
 }
 
 .hero-guest {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-bottom: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 .hero-guest-name {
-  font-family: var(--font-headline);
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  font-weight: 700;
   color: var(--text-primary);
 }
 
+.hero-guest-sep {
+  color: var(--text-muted);
+}
+
 .hero-guest-role {
-  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.2vw, 1.04rem);
   color: var(--text-secondary);
 }
 
 .hero-claim {
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: clamp(0.96rem, 1.25vw, 1.08rem);
+  line-height: 1.62;
   color: var(--text-secondary);
-  margin-bottom: 26px;
-  max-width: 60ch;
+  margin-inline: auto;
+  margin-bottom: 22px;
+  max-width: 66ch;
 }
 
 /* ===========================
-   BOTONES Y CABECERAS DE SECCIÓN
+   BOTONES Y CABECERAS (ESTILO IMAGEN 2)
    =========================== */
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 24px;
+  gap: 8px;
+  padding: 10px 20px;
   border-radius: var(--radius-sm);
   background-color: var(--text-primary);
   color: var(--bg-primary);
   font-family: var(--font-headline);
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   transition: background-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
 }
 
@@ -126,54 +128,68 @@ section.component--hero-full {
   transform: translateY(-1px);
 }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  font-family: var(--font-headline);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
-  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.btn-secondary:hover {
-  border-color: var(--text-primary);
-  color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
 .section-block {
-  padding-block: clamp(36px, 5vw, 64px);
+  padding-block: clamp(28px, 4vw, 48px);
 }
 
 .section-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .section-heading {
   font-family: var(--font-headline);
-  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-size: clamp(1.12rem, 1.6vw, 1.38rem);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.section-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  transition: color var(--transition-fast);
+}
+
+.section-more-link::before {
+  content: "|";
+  color: var(--border-strong);
+  margin-right: 2px;
+}
+
+.section-more-link:hover {
+  color: var(--text-primary);
+}
+
+.section-more-badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--accent-blue);
+  color: var(--bg-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .section-subclaim {
   max-width: 72ch;
   color: var(--text-secondary);
-  font-size: 1rem;
-  margin-top: -10px;
-  margin-bottom: 22px;
+  font-size: 0.95rem;
+  margin-top: -6px;
+  margin-bottom: 18px;
 }
 
 /* ===========================
@@ -182,7 +198,7 @@ section.component--hero-full {
 .episode-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .episode-thumb {
@@ -199,39 +215,41 @@ section.component--hero-full {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   transition: transform var(--transition-base);
 }
 
 .episode-card:hover .episode-thumb img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .episode-play-badge {
   position: absolute;
-  bottom: 10px;
-  left: 10px;
-  width: 38px;
-  height: 38px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background-color: rgba(15, 25, 39, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  background-color: rgba(15, 25, 39, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition: background-color var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
 }
 
 .episode-card:hover .episode-play-badge {
-  background-color: var(--accent-blue);
+  background-color: rgba(56, 189, 248, 0.92);
   border-color: var(--accent-blue);
-  transform: scale(1.06);
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
 .episode-play-badge svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   fill: var(--text-primary);
-  margin-left: 2px;
+  margin-left: 3px;
 }
 
 .episode-card:hover .episode-play-badge svg {
@@ -240,44 +258,43 @@ section.component--hero-full {
 
 .episode-duration {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
+  bottom: 8px;
+  right: 8px;
   padding: 2px 7px;
   border-radius: var(--radius-sm);
-  background-color: rgba(15, 25, 39, 0.88);
-  font-size: 0.75rem;
+  background-color: rgba(15, 25, 39, 0.85);
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
   color: var(--text-primary);
 }
 
 .episode-title {
   font-family: var(--font-headline);
-  font-size: 1.08rem;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.28;
   color: var(--text-primary);
 }
 
+.episode-card:hover .episode-title a,
 .episode-card:hover .episode-title {
   color: var(--accent-blue);
 }
 
 .episode-meta {
+  font-family: var(--font-body);
   font-size: 0.88rem;
   line-height: 1.35;
   color: var(--text-secondary);
 }
 
-.episode-role {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 2px;
+.episode-guest-highlight {
+  font-weight: 700;
+  color: var(--accent-blue);
 }
 
 /* ===========================
-   GUÍAS PRÁCTICAS (APRENDE A)
+   GUÍAS PRÁCTICAS
    =========================== */
 .guide-card {
   background-color: var(--bg-secondary);
@@ -292,12 +309,12 @@ section.component--hero-full {
 
 .guide-card:hover {
   border-color: var(--border-strong);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .guide-cover {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
 }
 
@@ -305,46 +322,47 @@ section.component--hero-full {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
 }
 
 .guide-badge {
   position: absolute;
   top: 10px;
   left: 10px;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--radius-sm);
-  background-color: rgba(15, 25, 39, 0.9);
+  background-color: rgba(15, 25, 39, 0.88);
   border: 1px solid var(--accent-blue);
   color: var(--accent-blue);
   font-family: var(--font-headline);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
 }
 
 .guide-body {
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   flex: 1;
 }
 
 .guide-title {
   font-family: var(--font-headline);
-  font-size: 1.25rem;
-  text-transform: uppercase;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.28;
 }
 
 .guide-authors {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--accent-blue);
 }
 
 .guide-desc {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
 }
 

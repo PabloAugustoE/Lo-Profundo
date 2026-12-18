@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sobre el proyecto — Lo Profundo</title>
+  <title>Sobre umaano — umaano.com</title>
   <meta
     name="description"
-    content="Conoce el propósito, los principios editoriales, la orientación sobre salud mental y los textos legales de Lo Profundo."
+    content="Conoce el propósito, los principios editoriales, la orientación sobre salud mental y los textos legales de umaano (umaano.com)."
   />
 
-  <!-- Tipografías -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Estilos propios -->
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/reset.css" />
   <link rel="stylesheet" href="css/layout.css" />
@@ -25,15 +23,16 @@
 
   <style>
     .about-hero {
-      padding-block: clamp(44px, 6vw, 76px) 36px;
+      padding-block: clamp(36px, 5vw, 60px) 32px;
       border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
     }
 
     .pillars-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
-      padding-block: 36px;
+      padding-block: 32px;
     }
 
     @media (min-width: 768px) {
@@ -46,17 +45,17 @@
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .pillar-num {
       font-family: var(--font-headline);
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--accent-blue);
     }
 
@@ -65,34 +64,32 @@
       border: 1px solid var(--border-strong);
       border-left: 4px solid var(--accent-blue);
       border-radius: var(--radius-md);
-      padding: clamp(22px, 3.5vw, 34px);
-      margin-bottom: 44px;
+      padding: clamp(20px, 3vw, 30px);
+      margin-bottom: 36px;
     }
 
     .legal-section {
-      padding-block: 28px;
+      padding-block: 24px;
       border-top: 1px solid var(--border-subtle);
     }
 
     .legal-section h2 {
       font-family: var(--font-headline);
-      font-size: 1.55rem;
-      text-transform: uppercase;
-      margin-bottom: 12px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .legal-section p {
       color: var(--text-secondary);
       max-width: 78ch;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- ===========================
-       HEADER PRINCIPAL
-       =========================== -->
   <header id="main-header" class="aj-header" role="banner">
     <div class="header-left">
       <button
@@ -109,15 +106,8 @@
         </svg>
       </button>
 
-      <a href="index.html" class="aj-logo" aria-label="Lo Profundo Inicio">
-        <img
-          src="assets/img/brand/logo-lo-profundo.svg"
-          alt="Lo Profundo"
-          width="32"
-          height="32"
-          onerror="this.style.display='none'"
-        />
-        <span>Lo Profundo</span>
+      <a href="index.html" class="aj-logo" aria-label="umaano Inicio">
+        <span>umaano</span>
       </a>
 
       <nav class="aj-nav" aria-label="Navegación principal">
@@ -126,7 +116,7 @@
           <li class="aj-nav-item"><a href="crianza.html" class="aj-nav-link">Crianza</a></li>
           <li class="aj-nav-item"><a href="encuentros.html" class="aj-nav-link">Conversaciones en vivo</a></li>
           <li class="aj-nav-item"><a href="guias.html" class="aj-nav-link">Guías prácticas</a></li>
-          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link" style="color: var(--accent-blue);">Sobre el proyecto</a></li>
+          <li class="aj-nav-item"><a href="sobre-nosotros.html" class="aj-nav-link" style="color: var(--accent-blue);">Sobre umaano</a></li>
         </ul>
       </nav>
     </div>
@@ -150,17 +140,14 @@
     </div>
   </header>
 
-  <!-- ===========================
-       BUSCADOR Y MENÚ OVERLAY
-       =========================== -->
-  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en Lo Profundo">
+  <div id="search-box-layer" aria-hidden="true" role="dialog" aria-label="Buscar en umaano">
     <button type="button" id="search-box-close" class="overlay-close-btn" aria-label="Cerrar buscador">✕</button>
     <div class="search-box-inner">
       <div class="search-input-wrap">
         <input
           type="search"
           id="search-input"
-          placeholder="Buscar por tema, síntoma, emoción o invitado..."
+          placeholder="Buscar por tema, hábito, emoción o invitado..."
           autocomplete="off"
         />
       </div>
@@ -174,25 +161,21 @@
       <div class="right-menu-links">
         <a href="index.html">Inicio</a>
         <a href="episodios.html">Todos los episodios</a>
-        <a href="crianza.html">Lo Profundo Crianza</a>
+        <a href="crianza.html">umaano Crianza</a>
         <a href="encuentros.html">Conversaciones en vivo</a>
         <a href="guias.html">Guías prácticas</a>
-        <a href="sobre-nosotros.html">Sobre el proyecto</a>
-        <a href="apoyar.html">Apoyar Lo Profundo</a>
+        <a href="sobre-nosotros.html">Sobre umaano</a>
+        <a href="apoyar.html">Apoyar umaano</a>
       </div>
     </div>
   </aside>
 
-  <!-- ===========================
-       CONTENIDO PRINCIPAL
-       =========================== -->
   <main id="main-content" role="main">
     <section class="about-hero">
       <div class="aj-container">
-        <span class="hero-tag">Propósito y mirada editorial</span>
-        <h1 class="hero-title" style="max-width: 18ch;">Conversar con calma sobre lo que rara vez se dice en voz alta</h1>
+        <h1 class="hero-title" style="margin-bottom: 12px;">Conversar con calma sobre lo que rara vez se dice en voz alta</h1>
         <p class="hero-claim" style="margin-bottom: 0;">
-          <strong>Lo Profundo</strong> nace como un espacio de divulgación psicológica, escucha pausada y reflexión humana frente a la prisa y el ruido cotidiano. Buscamos acercar herramientas comprensibles, rigurosas y empáticas sobre salud emocional, vínculos, crianza y bienestar.
+          <strong>umaano</strong> (umaano.com) nace como un espacio de divulgación psicológica, hábitos sostenibles y escucha pausada frente a la prisa cotidiana. Buscamos acercar herramientas comprensibles, rigurosas y empáticas sobre salud emocional, vínculos, crianza y bienestar.
         </p>
       </div>
     </section>
@@ -203,7 +186,7 @@
           <span class="pillar-num">PRINCIPIO 01</span>
           <h2 class="guide-title">Rigor sin tecnicismos vacíos</h2>
           <p class="guide-desc">
-            Traducimos conceptos de la psicología clínica, la terapia sistémica y el bienestar emocional a un lenguaje claro, honesto y aplicable a la vida real.
+            Traducimos conceptos de la psicología clínica, los hábitos y el bienestar emocional a un lenguaje claro, honesto y aplicable a la vida real.
           </p>
         </article>
 
@@ -219,33 +202,31 @@
           <span class="pillar-num">PRINCIPIO 03</span>
           <h2 class="guide-title">Acceso abierto y comunidad</h2>
           <p class="guide-desc">
-            Mantenemos nuestros episodios y guías disponibles de forma libre, sostenidos por una comunidad que valora la divulgación responsable.
+            Mantenemos nuestros episodios y guías disponibles de forma libre en umaano.com, sostenidos por una comunidad que valora la divulgación responsable.
           </p>
         </article>
       </div>
 
       <div class="care-notice">
-        <p class="donation-eyebrow" style="margin-bottom: 6px;">Alcance psicoeducativo</p>
-        <h2 class="section-heading" style="font-size: 1.5rem; margin-bottom: 10px;">
+        <h2 class="section-heading" style="margin-bottom: 8px;">
           Divulgación y orientación no clínica
         </h2>
-        <p style="color: var(--text-secondary); max-width: 74ch; margin-bottom: 16px;">
-          El contenido publicado en <strong>Lo Profundo</strong> tiene fines educativos y de reflexión. No constituye diagnóstico psicológico ni psiquiátrico, ni sustituye un proceso terapéutico individual o atención médica urgente. Si tú o alguien cercano atraviesa un momento de crisis o sufrimiento agudo, acude a un profesional de la salud mental o a los servicios de emergencia de tu localidad.
+        <p style="color: var(--text-secondary); max-width: 74ch; margin-bottom: 14px; font-size: 0.95rem;">
+          El contenido publicado en <strong>umaano.com</strong> tiene fines educativos y de reflexión. No constituye diagnóstico psicológico ni psiquiátrico, ni sustituye un proceso terapéutico individual o atención médica urgente. Si tú o alguien cercano atraviesa un momento de crisis o sufrimiento agudo, acude a un profesional de la salud mental o a los servicios de emergencia de tu localidad.
         </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
           <a href="episodios.html" class="btn-primary">Explorar episodios</a>
-          <a href="apoyar.html" class="btn-secondary">Apoyar el proyecto</a>
+          <a href="apoyar.html" class="section-more-link">Apoyar umaano.com</a>
         </div>
       </div>
 
-      <!-- Apartados legales enlazados desde el footer -->
       <section id="condiciones" class="legal-section" aria-labelledby="heading-condiciones">
         <h2 id="heading-condiciones">Condiciones de uso</h2>
         <p>
-          Al navegar por este sitio aceptas utilizar sus contenidos audiovisuales, guías y materiales de lectura con fines personales, formativos o de divulgación no comercial, citando la fuente cuando corresponda.
+          Al navegar por umaano.com aceptas utilizar sus contenidos audiovisuales, guías y materiales de lectura con fines personales, formativos o de divulgación no comercial, citando la fuente cuando corresponda.
         </p>
         <p>
-          El proyecto puede actualizar o reorganizar sus secciones, episodios y recursos de forma periódica para mejorar la calidad editorial y la experiencia de lectura.
+          umaano puede actualizar o reorganizar sus secciones, episodios y recursos de forma periódica para mejorar la calidad editorial y la experiencia de lectura.
         </p>
       </section>
 
@@ -262,7 +243,7 @@
       <section id="cookies" class="legal-section" style="margin-bottom: 36px;" aria-labelledby="heading-cookies">
         <h2 id="heading-cookies">Uso de cookies y almacenamiento local</h2>
         <p>
-          Este sitio emplea almacenamiento local del navegador y recursos técnicos esenciales para recordar preferencias básicas de interfaz (como el estado de ventanas emergentes) y cargar librerías visuales como carruseles.
+          umaano.com emplea almacenamiento local del navegador y recursos técnicos esenciales para recordar preferencias básicas de interfaz (como el estado de ventanas emergentes) y cargar librerías visuales como carruseles.
         </p>
         <p>
           Puedes administrar o borrar los datos almacenados en tu navegador en cualquier momento desde la configuración de privacidad de tu dispositivo.
@@ -271,25 +252,22 @@
     </section>
   </main>
 
-  <!-- ===========================
-       FOOTER
-       =========================== -->
   <footer id="main-footer" role="contentinfo">
     <div class="aj-container">
       <div class="footer-top">
-        <a href="index.html" class="aj-logo"><span>Lo Profundo</span></a>
+        <a href="index.html" class="aj-logo"><span>umaano</span></a>
         <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--text-secondary);">
           <a href="episodios.html">Episodios</a>
           <a href="crianza.html">Crianza</a>
           <a href="encuentros.html">En vivo</a>
           <a href="guias.html">Guías</a>
           <a href="apoyar.html">Apoyar</a>
-          <a href="sobre-nosotros.html">Sobre nosotros</a>
+          <a href="sobre-nosotros.html">Sobre umaano</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 — Lo Profundo. Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
+        <p>© 2026 — umaano.com · Contenido de divulgación psicológica y bienestar emocional (no sustituye atención clínica urgente).</p>
         <nav class="footer-legal" aria-label="Información legal">
           <a href="sobre-nosotros.html#condiciones">Condiciones de uso</a>
           <a href="sobre-nosotros.html#privacidad">Privacidad</a>
