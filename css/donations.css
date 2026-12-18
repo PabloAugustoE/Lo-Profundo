@@ -72,10 +72,16 @@
   background-color: var(--bg-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: clamp(12px, 3vw, 26px);
+  padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .donation-panel {
+    padding: clamp(18px, 3vw, 26px);
+  }
 }
 
 .donate-tabs {
@@ -142,19 +148,39 @@
 .donorbox-shell {
   width: 100%;
   min-width: 0;
-  background-color: var(--bg-secondary);
+  background-color: #ffffff;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: clamp(6px, 2vw, 14px);
-  min-height: 220px;
-  overflow: hidden;
+  padding: 0;
+  min-height: 260px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .donorbox-shell {
+    padding: 8px;
+  }
 }
 
 .donorbox-shell dbox-widget,
 .donorbox-shell iframe {
-  max-width: 100% !important;
-  width: 100% !important;
   display: block;
+  width: 100% !important;
+  min-width: 290px;
+  max-width: 100% !important;
+  border: 0;
+}
+
+@media (max-width: 380px) {
+  .donorbox-shell dbox-widget,
+  .donorbox-shell iframe {
+    width: 108% !important;
+    transform: scale(0.925);
+    transform-origin: top left;
+    margin-bottom: -8%;
+  }
 }
 
 .donate-qr-layout {
