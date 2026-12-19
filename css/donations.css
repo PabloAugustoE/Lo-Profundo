@@ -148,34 +148,32 @@
   display: flex;
 }
 
-/* Contenedor fijo y ajustado al ancho completo sin espacios sobrantes */
-.donorbox-shell {
+/* Contenedor adaptable para el iframe de aporte */
+.kofi-shell {
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  background-color: var(--bg-secondary);
+  background-color: #f9f9f9;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0;
   overflow: hidden;
   position: relative;
 }
 
-.donorbox-shell dbox-widget,
-.donorbox-shell iframe {
+.kofi-shell iframe,
+#kofiframe {
   display: block;
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
-  border: 0;
-  margin: 0;
-  transform: none !important;
+  border: 0 !important;
+  margin: 0 !important;
 }
 
-@media (max-width: 360px) {
-  .donorbox-shell dbox-widget,
-  .donorbox-shell iframe {
-    zoom: 0.92;
+@media (max-width: 480px) {
+  .kofi-shell iframe,
+  #kofiframe {
+    height: 640px;
   }
 }
 
