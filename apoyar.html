@@ -24,36 +24,36 @@
 
   <style>
     .support-hero {
-      padding-block: clamp(32px, 5vw, 56px) 24px;
+      padding-block: clamp(28px, 5vw, 56px) 22px;
       border-bottom: 1px solid var(--border-subtle);
       text-align: center;
     }
 
     .support-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding-block: clamp(32px, 5vw, 52px);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-block: clamp(24px, 5vw, 52px);
       align-items: start;
     }
 
     @media (min-width: 960px) {
       .support-grid {
-        grid-template-columns: 0.95fr 1.15fr;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
         gap: 44px;
       }
     }
 
     .transparency-cards {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 20px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      margin-top: 18px;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 560px) {
       .transparency-cards {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -61,12 +61,12 @@
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 16px;
     }
 
     .transparency-pct {
       font-family: var(--font-headline);
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--accent-blue);
       line-height: 1.1;
@@ -77,25 +77,37 @@
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: clamp(24px, 4vw, 36px);
+      padding: clamp(18px, 4vw, 36px);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .newsletter-form {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .newsletter-form input[type="email"] {
-      flex: 1 1 240px;
+      flex: 1 1 220px;
+      min-width: 0;
       padding: 11px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background-color: var(--bg-primary);
       color: var(--text-primary);
+    }
+
+    .newsletter-form .btn-primary {
+      width: 100%;
+      justify-content: center;
+    }
+
+    @media (min-width: 560px) {
+      .newsletter-form .btn-primary {
+        width: auto;
+      }
     }
   </style>
 </head>
@@ -193,8 +205,8 @@
 
     <section class="aj-container support-grid">
       <div>
-        <h2 class="section-heading" style="margin-bottom: 12px;">¿A dónde va cada aporte?</h2>
-        <p style="color: var(--text-secondary); margin-bottom: 16px;">
+        <h2 class="section-heading" style="margin-bottom: 10px;">¿A dónde va cada aporte?</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 14px; font-size: 0.94rem;">
           Cada contribución financia directamente la investigación, grabación, edición y diseño de materiales abiertos para toda la comunidad.
         </p>
 
@@ -202,23 +214,23 @@
           <div class="transparency-card">
             <div class="transparency-pct">55%</div>
             <h3 class="episode-title" style="margin-bottom: 4px;">Producción y edición</h3>
-            <p style="font-size: 0.85rem; color: var(--text-secondary);">Audio, video, transcripciones y accesibilidad de cada episodio.</p>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Audio, video, transcripciones y accesibilidad de cada episodio.</p>
           </div>
           <div class="transparency-card">
             <div class="transparency-pct">30%</div>
             <h3 class="episode-title" style="margin-bottom: 4px;">Guías y recursos</h3>
-            <p style="font-size: 0.85rem; color: var(--text-secondary);">Rutas prácticas y cuadernos psicoeducativos gratuitos.</p>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Rutas prácticas y cuadernos psicoeducativos gratuitos.</p>
           </div>
           <div class="transparency-card">
             <div class="transparency-pct">15%</div>
             <h3 class="episode-title" style="margin-bottom: 4px;">Infraestructura</h3>
-            <p style="font-size: 0.85rem; color: var(--text-secondary);">Alojamiento web de umaano.com y encuentros abiertos.</p>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Alojamiento web de umaano.com y encuentros abiertos.</p>
           </div>
         </div>
 
-        <div style="margin-top: 24px; padding: 16px; border-left: 3px solid var(--accent-blue); background-color: var(--bg-secondary); border-radius: var(--radius-sm);">
-          <strong style="font-family: var(--font-headline); font-size: 0.9rem;">Nota importante</strong>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
+        <div style="margin-top: 20px; padding: 14px 16px; border-left: 3px solid var(--accent-blue); background-color: var(--bg-secondary); border-radius: var(--radius-sm);">
+          <strong style="font-family: var(--font-headline); font-size: 0.88rem;">Nota importante</strong>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 4px;">
             Las aportaciones son voluntarias y respaldan la labor editorial y educativa de umaano.com. No constituyen pago por consulta clínica individual.
           </p>
         </div>
@@ -226,8 +238,8 @@
 
       <div id="donation-widget" class="donation-panel">
         <div class="donate-tabs" role="tablist" aria-label="Métodos de aporte">
-          <button type="button" class="donate-tab is-active" role="tab" aria-selected="true" data-donate-tab="donorbox">
-            Tarjeta / Donorbox
+          <button type="button" class="donate-tab is-active" role="tab" aria-selected="true" data-donate-tab="card">
+            Tarjeta / Aporte en línea
           </button>
           <button type="button" class="donate-tab" role="tab" aria-selected="false" data-donate-tab="trc20">
             USDT (TRC20)
@@ -240,8 +252,8 @@
           </button>
         </div>
 
-        <!-- Pestaña 1: Donorbox -->
-        <div class="donate-method-panel is-active" data-donate-panel="donorbox">
+        <!-- Pestaña 1: Aporte en línea -->
+        <div class="donate-method-panel is-active" data-donate-panel="card">
           <div class="donorbox-shell">
             <script type="module" src="https://donorbox.org/widgets.js" async></script>
             <dbox-widget campaign="umaano" type="donation_form" enable-auto-scroll="true"></dbox-widget>
@@ -268,11 +280,11 @@
               <div class="donate-data-row">
                 <span class="donate-data-label">Dirección de billetera (TRC20)</span>
                 <div class="donate-copy-box is-mono">
-                  <span id="support-trc20-address">TWRAUSD4b2PxrUef59mqe4ixtv53qiJcW8</span>
+                  <span id="apo-trc20-address">TWRAUSD4b2PxrUef59mqe4ixtv53qiJcW8</span>
                   <button
                     type="button"
                     class="donate-copy-btn"
-                    data-copy-target="support-trc20-address"
+                    data-copy-target="apo-trc20-address"
                     data-copy-label="Dirección TRC20"
                   >
                     Copiar
@@ -300,11 +312,11 @@
               <div class="donate-data-row">
                 <span class="donate-data-label">UID de Binance</span>
                 <div class="donate-copy-box is-mono">
-                  <span id="support-binance-uid">191141085</span>
+                  <span id="apo-binance-uid">191141085</span>
                   <button
                     type="button"
                     class="donate-copy-btn"
-                    data-copy-target="support-binance-uid"
+                    data-copy-target="apo-binance-uid"
                     data-copy-label="UID Binance"
                   >
                     Copiar
@@ -332,11 +344,11 @@
               <div class="donate-data-row">
                 <span class="donate-data-label">Titular</span>
                 <div class="donate-copy-box">
-                  <span id="support-jep-name">Espinoza Espinoza Pablo Augusto</span>
+                  <span id="apo-jep-name">Espinoza Espinoza Pablo Augusto</span>
                   <button
                     type="button"
                     class="donate-copy-btn"
-                    data-copy-target="support-jep-name"
+                    data-copy-target="apo-jep-name"
                     data-copy-label="Nombre del titular"
                   >
                     Copiar
@@ -352,11 +364,11 @@
               <div class="donate-data-row">
                 <span class="donate-data-label">Número de cuenta</span>
                 <div class="donate-copy-box is-mono">
-                  <span id="support-jep-account">406133635307</span>
+                  <span id="apo-jep-account">406133635307</span>
                   <button
                     type="button"
                     class="donate-copy-btn"
-                    data-copy-target="support-jep-account"
+                    data-copy-target="apo-jep-account"
                     data-copy-label="Número de cuenta"
                   >
                     Copiar
@@ -379,7 +391,7 @@
         <div class="newsletter-card">
           <div>
             <h2 id="heading-newsletter" class="section-heading">Apuntes de umaano en tu correo</h2>
-            <p style="color: var(--text-secondary); max-width: 62ch; margin-top: 6px; font-size: 0.95rem;">
+            <p style="color: var(--text-secondary); max-width: 62ch; margin-top: 6px; font-size: 0.92rem;">
               Una vez por semana compartimos el resumen del nuevo episodio, una idea sobre hábitos o emociones y una herramienta breve para tu día a día.
             </p>
           </div>

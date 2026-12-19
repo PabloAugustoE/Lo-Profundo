@@ -2,7 +2,7 @@
    MÓDULO DE APORTACIÓN VOLUNTARIA
    =========================== */
 .donation-section {
-  padding-block: clamp(28px, 5vw, 56px);
+  padding-block: clamp(24px, 5vw, 56px);
   overflow-x: clip;
 }
 
@@ -10,10 +10,10 @@
   background: linear-gradient(135deg, rgba(21, 34, 53, 0.96) 0%, rgba(15, 25, 39, 0.98) 100%);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: clamp(16px, 4vw, 44px);
+  padding: clamp(14px, 3.5vw, 44px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 22px;
+  gap: 20px;
   align-items: start;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
 }
@@ -42,7 +42,7 @@
 
 .donation-title {
   font-family: var(--font-headline);
-  font-size: clamp(1.2rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.18rem, 2.4vw, 1.85rem);
   font-weight: 700;
   line-height: 1.22;
   margin-bottom: 12px;
@@ -72,15 +72,16 @@
   background-color: var(--bg-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 10px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 @media (min-width: 640px) {
   .donation-panel {
     padding: clamp(18px, 3vw, 26px);
+    gap: 14px;
   }
 }
 
@@ -152,7 +153,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 0;
-  min-height: 260px;
+  min-height: 320px;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
@@ -168,18 +169,22 @@
 .donorbox-shell iframe {
   display: block;
   width: 100% !important;
-  min-width: 290px;
+  min-width: 280px;
   max-width: 100% !important;
   border: 0;
 }
 
-@media (max-width: 380px) {
+@media (max-width: 390px) {
+  .donorbox-shell {
+    --dbox-scale: 0.9;
+  }
+
   .donorbox-shell dbox-widget,
   .donorbox-shell iframe {
-    width: 108% !important;
-    transform: scale(0.925);
+    width: 111.111% !important;
+    max-width: none !important;
+    transform: scale(var(--dbox-scale));
     transform-origin: top left;
-    margin-bottom: -8%;
   }
 }
 
